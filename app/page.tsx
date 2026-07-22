@@ -98,7 +98,7 @@ export default function HomePage() {
 
           <form className="site-nav__search" onSubmit={handleSearchSubmit} role="search">
             <label className="sr-only" htmlFor="portfolio-search">
-              Rechercher une section
+              Rechercher
             </label>
             <div className="search-shell">
               <input
@@ -118,7 +118,7 @@ export default function HomePage() {
                     }
                   }, 120);
                 }}
-                placeholder="Rechercher une section"
+                placeholder="Rechercher"
                 autoComplete="off"
               />
               <button type="submit">Aller</button>
@@ -147,56 +147,10 @@ export default function HomePage() {
 
       <section className="hero section-card" id="home">
         <div className="hero__brand">
-          <div className="hero__logo-frame">
-            <Image src="/assets/brand/logo.png" alt="Logo Erwan Lemire" width={88} height={88} priority />
-          </div>
-          <p className="eyebrow">Portfolio / Réseau / Cybersécurité / Automatisation</p>
           <h1>{profile.name}</h1>
           <p className="hero-copy">{profile.summary}</p>
-
-          <div className="hero-actions">
-            <a className="button button-primary" href="#projects">
-              Voir les projets
-            </a>
-            <a className="button button-secondary" href={profile.cvPath} target="_blank" rel="noreferrer">
-              Télécharger le CV
-            </a>
-            <a className="button button-secondary" href="#contacts">
-              Me contacter
-            </a>
-          </div>
         </div>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Localisation</dt>
-            <dd>{profile.location}</dd>
-          </div>
-          <div>
-            <dt>Spécialité</dt>
-            <dd>{profile.specialty}</dd>
-          </div>
-          <div>
-            <dt>Disponibilité</dt>
-            <dd>{profile.availability}</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section className="section-card profile-section" id="profile">
-        <div className="section-heading">
-          <p className="section-kicker">Profil</p>
-          <h2>Profil</h2>
-          <p className="section-intro">
-            Un résumé clair de mon positionnement, de mes objectifs et des moyens les plus directs pour me joindre.
-          </p>
-        </div>
-
         <div className="profile-grid">
-          <article className="info-card">
-            <h3>Résumé</h3>
-            <p>{profile.summary}</p>
-          </article>
           <article className="info-card">
             <h3>Détails</h3>
             <dl className="fact-list">
@@ -240,8 +194,7 @@ export default function HomePage() {
 
       <section className="section-card" id="skills">
         <div className="section-heading">
-          <p className="section-kicker">Compétences</p>
-          <h2>Compétences</h2>
+          <h2 className="section-title">Compétences</h2>
           <p className="section-intro">Mes axes techniques principaux, organisés par domaine pour une lecture rapide.</p>
         </div>
 
@@ -261,8 +214,7 @@ export default function HomePage() {
 
       <section className="section-card" id="projects">
         <div className="section-heading">
-          <p className="section-kicker">Projets</p>
-          <h2>Projets</h2>
+          <h2 className="section-title">Projets</h2>
           <p className="section-intro">Une sélection de travaux qui illustrent le mieux mon profil technique et méthodologique.</p>
         </div>
 
@@ -291,16 +243,17 @@ export default function HomePage() {
 
       <section className="section-card" id="travails">
         <div className="section-heading">
-          <p className="section-kicker">Expériences</p>
-          <h2>Expériences</h2>
+          <h2 className="section-title">Expériences</h2>
           <p className="section-intro">Des mandats et stages qui montrent la progression de mon profil sur le terrain.</p>
         </div>
 
         <div className="timeline">
           {travails.map((item) => (
             <article className="timeline-item" key={`${item.period}-${item.title}`}>
-              <p className="timeline-date">{item.period}</p>
-              <h3>{item.title}</h3>
+              <div className="timeline-item__header">
+                <h3>{item.title}</h3>
+                <p className="timeline-date">{item.period}</p>
+              </div>
               <p className="timeline-org">{item.organization}</p>
               <p>{item.description}</p>
               <ul className="bullet-list">
@@ -316,8 +269,7 @@ export default function HomePage() {
       <section className="section-grid" id="formations">
         <article className="section-card">
           <div className="section-heading">
-            <p className="section-kicker">Formations</p>
-            <h2>Formations</h2>
+            <h2 className="section-title">Formations</h2>
             <p className="section-intro">Le parcours académique qui soutient mon profil en technologies de l’information.</p>
           </div>
 
@@ -334,8 +286,7 @@ export default function HomePage() {
 
         <article className="section-card contact-section" id="contacts">
           <div className="section-heading">
-            <p className="section-kicker">Contacts</p>
-            <h2>Contacts</h2>
+            <h2 className="section-title">Contacts</h2>
             <p className="section-intro">Les moyens les plus simples pour me joindre et récupérer mon CV.</p>
           </div>
 
@@ -373,7 +324,6 @@ export default function HomePage() {
           </span>
           <span className="brand-lockup__text">Erwan Lemire</span>
         </a>
-        <p>Portfolio personnel en export statique, pensé pour une lecture rapide et une navigation directe.</p>
         <p className="site-footer__meta">© 2026 Erwan Lemire</p>
       </footer>
     </main>

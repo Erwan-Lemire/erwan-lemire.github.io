@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Erwan Lemire',
   summary:
-    'Finissant en génie des technologies de l’information à l’ÉTS Montréal, avec un profil orienté réseau, cybersécurité et automatisation. J’aime structurer des solutions claires, documentées et maintenables.',
+    'Finissant en génie des technologies de l’information à l’ÉTS Montréal, avec un profil orienté réseau et cybersécurité. J’aime structurer des solutions claires, documentées et maintenables.',
   location: 'Montréal, Québec',
   specialty: 'Réseau et cybersécurité',
   availability: 'Ouvert aux opportunités de fin d’études et d’entrée en poste',
@@ -102,7 +102,7 @@ export const travails = [
     period: '2025',
     title: 'Conseiller en réseau',
     organization: 'Kinessor Groupe-Conseils, Montréal',
-    description: 'Stage de fin d’études en réseau et cybersécurité, incluant la supervision proactive et l’automatisation d’audits.',
+    description: 'Stage en réseau chargé de l’intégration de solutions de documentation et d’audit réseau.',
     highlights: [
       'Déployer et migrer un wiki d’entreprise auto-hébergé pour améliorer le support et la documentation',
       'Implémenter un logiciel de supervision réseau pour la surveillance proactive',
@@ -114,7 +114,7 @@ export const travails = [
     period: '2024',
     title: 'Conseiller en télécommunications',
     organization: 'Kinessor Groupe-Conseils, Montréal',
-    description: 'Stage de fin d’études en réseau et cybersécurité, incluant la supervision proactive et l’automatisation d’audits.',
+    description: 'Stage en télécommunication chargé de l’optimisation et de la documentation des réseaux clients multisites.',
     highlights: [
       'Établir un standard de schématisation réseau pour les équipes',
       'Créer un processus de documentation logicielle structuré',
@@ -126,7 +126,7 @@ export const travails = [
     period: '2023',
     title: 'Chargé de projet',
     organization: 'Loto-Québec, Montréal',
-    description: 'Projet de migration de l’infrastructure réseau et télécom, incluant la supervision proactive et l’automatisation d’audits.',
+    description: 'Stage en gestion de projet en infrastructure TI chargé de la migration de sites SharePoint et de la coordination des équipes techniques.',
     highlights: [
       'Assurer le suivi de projets d’infrastructure TI selon les pratiques PMBOK',
       'Planifier et prioriser les tâches selon les ressources, l’effort et le temps',
@@ -138,7 +138,7 @@ export const travails = [
     period: '2022',
     title: 'Technicien en réseautique',
     organization: 'MEDIAVORE Interactif, Montréal',
-    description: 'Stage de fin d’études en réseau et cybersécurité, incluant la supervision proactive et l’automatisation d’audits.',
+    description: 'Stage de fin d’études en réseautique chargé de la cybersécurité et de l’administration des accès.',
     highlights: [
       'Développer une politique de cybersécurité et sensibiliser à la cybersécurité',
       'Effectuer une veille technologique et rechercher des solutions informatiques',
