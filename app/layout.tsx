@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Erwan Lemire — Portfolio',
+  title: 'Erwan Lemire - Portfolio',
   description:
-    'Portfolio de Erwan Lemire, finissant en génie des technologies de l’information orienté réseau et cybersécurité.',
+    'Portfolio de Erwan Lemire',
   icons: {
     icon: '/logo.ico',
     shortcut: '/logo.ico',
