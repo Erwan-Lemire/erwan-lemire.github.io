@@ -1,0 +1,17 @@
+# env files
+.env
+
+# dependencies
+node_modules
+
+# next.js
+.next/
+/out/
+/output/
+
+# production
+/build
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
