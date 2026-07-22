@@ -1,9 +1,13 @@
 import { profile, projects, skills, timeline } from '@/data/profile';
+import Image from 'next/image';
 
 export default function HomePage() {
   return (
     <main className="page-shell">
       <section className="hero section-card" id="top">
+        <div className="hero-brand">
+          <Image src="/logo.png" alt="Logo Erwan Lemire" width={72} height={72} priority />
+        </div>
         <p className="eyebrow">Portfolio / Génie TI / Réseau / Cybersécurité</p>
         <h1>{profile.name}</h1>
         <p className="hero-copy">{profile.summary}</p>
