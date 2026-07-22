@@ -18,16 +18,19 @@ Version : v1.0.0
   - [3. Démarrage](#3-démarrage)
   - [4. Build de production](#4-build-de-production)
   - [5. Replublication sur GitHub Pages](#5-replublication-sur-github-pages)
-  - [5. Scripts disponibles](#5-scripts-disponibles)
-  - [6. Ressources](#6-ressources)
+  - [6. Scripts](#6-scripts)
+  - [7. Ressources](#7-ressources)
 
 ## 1. Structure
 
 ```text
-app/                # App Router Next.js
-data/               # Contenu du portfolio
-public/assets/      # PDF et autres fichiers statiques servis par Next.js
-.github/workflows/  # Déploiement GitHub Pages
+├── app/                # App Router Next.js
+    ├── globals.css     # Styles globaux
+    ├── layout.tsx      # Layout global
+    └── page.tsx        # Page d'accueil
+├── data/               # Contenu du portfolio
+├── public/assets/      # PDF et autres fichiers statiques servis par Next.js
+└── .github/workflows/  # Déploiement GitHub Pages
 ```
 
 ## 1. Prérequis
@@ -56,7 +59,7 @@ Ouvrir ensuite dans le navigateur le lien suivant :
 
 ## 4. Build de production
 
-Générer le site statique:
+Générer le site statique :
 
 ```bash
 npm run build
@@ -71,13 +74,19 @@ Le site exporté est généré dans `out/` et peut être publié sur GitHub Page
 - Quand c’est bon, faire `git add`, `git commit`, puis `git push` sur la branche surveillée par GitHub Actions, généralement `main`.
 - GitHub Actions rebuild automatiquement le site et redéploie GitHub Pages.
 
-## 5. Scripts disponibles
+---
 
-- `npm run dev` : démarre le serveur de développement
-- `npm run build` : construit le site statique
-- `npm run lint` : vérifie le code avec ESLint
+## 6. Scripts
 
-## 6. Ressources
+| Commande        | Description                          |
+|-----------------|--------------------------------------|
+| `npm run dev`   | Démarrer le serveur de développement |
+| `npm run build` | Construire le site statique          |
+| `npm run lint`  | Vérifier le code avec ESLint         | 
+
+---
+
+## 7. Ressources
 - [Next.js](https://nextjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [GitHub Pages](https://pages.github.com/)
