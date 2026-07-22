@@ -1,7 +1,5 @@
 import { profile, projects, skills, timeline } from '@/data/profile';
 
-const githubProfileUrl = 'https://github.com/Erwan-Lemire';
-
 export default function HomePage() {
   return (
     <main className="page-shell">
@@ -14,7 +12,7 @@ export default function HomePage() {
           <a className="button button-primary" href="#projects">
             Voir les projets
           </a>
-          <a className="button button-secondary" href={githubProfileUrl} target="_blank" rel="noreferrer">
+          <a className="button button-secondary" href={profile.githubUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>
           <a className="button button-secondary" href={profile.linkedinUrl} target="_blank" rel="noreferrer">
@@ -70,7 +68,7 @@ export default function HomePage() {
           <h2>GitHub</h2>
           <p className="section-intro">Un profil public pour montrer le travail, les versions et la rigueur d’exécution.</p>
           <p>
-            <a href={githubProfileUrl} target="_blank" rel="noreferrer">
+            <a href={profile.githubUrl} target="_blank" rel="noreferrer">
               github.com/Erwan-Lemire
             </a>
           </p>
@@ -128,10 +126,6 @@ export default function HomePage() {
             <li>
               <span>Email</span>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </li>
-            <li>
-              <span>Téléphone</span>
-              <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
             </li>
             <li>
               <span>CV PDF</span>

@@ -6,9 +6,8 @@ export const profile = {
   specialty: 'Réseau et cybersécurité',
   availability: 'Ouvert aux opportunités de fin d’études et d’entrée en poste',
   email: 'erwan.lemire1@gmail.com',
-  phone: '438-346-1296',
-  phoneHref: '4383461296',
   linkedinUrl: 'https://www.linkedin.com/in/erwan-lemire-630675254/',
+  githubUrl: 'https://github.com/Erwan-Lemire',
   cvPath: '/assets/documents/erwan_lemire_cv.pdf',
 };
 

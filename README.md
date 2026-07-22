@@ -2,19 +2,33 @@
 
 Site vitrine développé avec Next.js, TypeScript et export statique pour GitHub Pages.
 
+Auteur : Erwan Lemire
+Date : 2025-07-21
+Version : v1.0.0
+
 ---
 
 ## Table des matières
 
 - [Portfolio de Erwan Lemire](#portfolio-de-erwan-lemire)
   - [Table des matières](#table-des-matières)
+  - [1. Structure](#1-structure)
   - [1. Prérequis](#1-prérequis)
   - [2. Installation](#2-installation)
-  - [3. Démarrage local](#3-démarrage-local)
+  - [3. Démarrage](#3-démarrage)
   - [4. Build de production](#4-build-de-production)
+  - [5. Replublication sur GitHub Pages](#5-replublication-sur-github-pages)
   - [5. Scripts disponibles](#5-scripts-disponibles)
-  - [6. Structure](#6-structure)
-  - [Ressources](#ressources)
+  - [6. Ressources](#6-ressources)
+
+## 1. Structure
+
+```text
+app/                # App Router Next.js
+data/               # Contenu du portfolio
+public/assets/      # PDF et autres fichiers statiques servis par Next.js
+.github/workflows/  # Déploiement GitHub Pages
+```
 
 ## 1. Prérequis
 
@@ -29,7 +43,7 @@ Installer les dépendances avec la commande suivante :
 npm install
 ```
 
-## 3. Démarrage local
+## 3. Démarrage
 
 Lancer le serveur de développement avec la commande suivante :
 
@@ -50,22 +64,20 @@ npm run build
 
 Le site exporté est généré dans `out/` et peut être publié sur GitHub Pages.
 
+## 5. Replublication sur GitHub Pages
+
+- Modifier les fichiers dans le projet.
+- Lancer le site en local avec `npm run dev` pour vérifier le rendu.
+- Quand c’est bon, faire `git add`, `git commit`, puis `git push` sur la branche surveillée par GitHub Actions, généralement `main`.
+- GitHub Actions rebuild automatiquement le site et redéploie GitHub Pages.
+
 ## 5. Scripts disponibles
 
 - `npm run dev` : démarre le serveur de développement
 - `npm run build` : construit le site statique
 - `npm run lint` : vérifie le code avec ESLint
 
-## 6. Structure
-
-```text
-app/                # App Router Next.js
-data/               # Contenu du portfolio
-public/assets/      # PDF et autres fichiers statiques servis par Next.js
-.github/workflows/  # Déploiement GitHub Pages
-```
-
-## Ressources
+## 6. Ressources
 - [Next.js](https://nextjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [GitHub Pages](https://pages.github.com/)
