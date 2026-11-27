@@ -4,6 +4,8 @@
 
 **Description** : Le portfolio est divisé en plusieurs sections, chacune ayant un objectif spécifique. Les sections sont décrites avec leurs contenus et leurs objectifs dans l'ordre de présentation du portfolio.
 
+**Disposition** : Les sections sont disposées verticalement, les unes après les autres, dans l'ordre de présentation du portfolio.
+
 ### 1.1. Menu de navigation
 
 ***Description** : Le menu de navigation permet aux utilisateurs de naviguer facilement entre les différentes sections du portfolio. Cette section présente les éléments du menu de navigation, leur disposition et leur comportement.
@@ -34,27 +36,51 @@ Comportement :
 
 Le profil inclue les éléments suivants :
 - Prénom et nom : Titre de la section, affiché en haut de la page.
+- Localisation (ex : "Montréal, Québec")
+- Spécialisation (ex : "Analyste informatique")
+- Disponibilité à travailler (ex : "Ouvert à de nouvelles opportunités à temps plein").
 - Court résumé de son état :
   - Longueur du texte : 1 à 2 phrases, environ 20 à 40 mots.
   - Contenu : Décrire brièvement l’état de l’utilisateur, ses objectifs et ses aspirations professionnelles.
-- Localisation
-- Spécialisation
-- Disponibilité à travailler
 - Informations de contacts :
-  - Courriel 
-  - Lien GitHub
-  - Lien LinkedIn
+  - Courriel professionnel (ex : "prenom.nom@domaine.com")
+  - Lien GitHub (ex : "https://github.com/username")
+  - Lien LinkedIn (ex : "https://www.linkedin.com/in/username")
 
-### 1.2. Compétences
+**Disposition** : Les informations de profil sont disposées de manière claire et hiérarchique :
+- Prénom et nom et en haut, 
+- Suivi des informations de localisation, spécialisation, disponibilité, résumé et contacts.
 
-**Description** : Cette section présente les compétences de l’utilisateur. La section inclut un titre, une courte introduction et une liste de catégories de compétences. Les compétences sont regroupées par catégories et chaque catégorie contient une liste de 1 à n compétences. Chaque compétence est représentée par un nom. (ex : "JavaScript", "Python", "Gestion de projets", etc.).
+### 1.2. Formations
 
-Chaque compétence est représentée avec les informations suivantes :
-- Nom de la compétence (ex : "JavaScript")
+**Description** : Cette section présente les formations de l’utilisateur. La section inclut un titre, une courte introduction et une liste de formations.
 
-### 1.3. Projets
+Chaque formation est représentée avec les informations suivantes :
+- Titre de la formation (ex : "Baccalauréat en informatique")
+- Période de la formation (ex : "2026 ; janvier 2020 - mai 2022 ; 25 janvier 2023 - 15 août 2026")
+- Établissement d'enseignement (ex : "École de technologie supérieure, Montréal")
+- Description de la formation : 
+  - Longueur du texte : 1 à 3 phrases, environ 25 à 50 mots.
+  - Contenu : Décrire brièvement la formation, les objectifs et les compétences acquises.
+  - Lien : URL vers la page de la formation ou le programme académique (ex : "https://www.etsmtl.ca/etudes/baccalaureat-informatique")
 
-**Description** : Cette section présente les projets de l’utilisateur. La section inclut un titre, une courte introduction et une liste de projets.
+### 1.3. Expériences
+
+**Description** : Cette section présente les expériences professionnelles de l’utilisateur. La section inclut un titre, une courte introduction et une liste d’expériences.
+
+Chaque expérience est représentée avec les informations suivantes :
+- Titre du poste (ex : "Développeur web").
+- Organisation et type d'emploi (stage, emploi, contrat, etc.) (ex. : Entreprise XYZ - Stage)
+- Lieu de l'expérience et type de lieu (présentiel, hybride, télétravail) (ex : "Montréal, Québec, Canada - Hybride").
+- Période de l'expérience, durée de l'expérience (ex : "janvier 2020 - mai 2022 ; 2 ans 4 mois").
+- Description de l'expérience : 
+  - Longueur du texte : 1 à 3 phrases, environ 25 à 50 mots.
+  - Contenu : Décrire brièvement les responsabilités et les objectifs.
+- Liste à puces des tâches réalisées.
+
+### 1.3. Projets d'études
+
+**Description** : Cette section présente les projets d'études de l’utilisateur. La section inclut un titre, une courte introduction et une liste de projets.
 
 Chaque projet est représenté avec les informations suivantes :
 - Titre du projet (ex : "Application web de visualisation de données météorologiques")
@@ -65,14 +91,12 @@ Chaque projet est représenté avec les informations suivantes :
 - Liste des tâches réalisées
 - Technologies utilisées
 
-### 1.4. Formations
+### 1.4. Compétences
 
-**Description** : Cette section présente les formations de l’utilisateur. La section inclut un titre, une courte introduction et une liste de formations.
+**Description** : Cette section présente les compétences de l’utilisateur. La section inclut un titre, une courte introduction et une liste de catégories de compétences. Les compétences sont regroupées par catégories et chaque catégorie contient une liste de 1 à n compétences. Chaque compétence est représentée par un nom. (ex : "JavaScript", "Python", "Gestion de projets", etc.).
 
-Chaque formation est représentée avec les informations suivantes :
-- Titre de la formation (ex : "Baccalauréat en informatique")
-- Période de la formation (ex : "2026")
-- Établissement (ex : "École de technologie supérieure, Montréal")
+Chaque compétence est représentée avec les informations suivantes :
+- Nom de la compétence (ex : "JavaScript")
 
 ### 1.5. Contacts
 

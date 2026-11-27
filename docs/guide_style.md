@@ -27,8 +27,7 @@ Texte :
 
 Hyperlien : 
 - Couleur : Blanc #FFFFFF
-- Décoration : Souligné
-- Comportement : Au survol, la couleur change pour #FF5733
+- Comportement : Au survol, le texte est souligné et la couleur change pour #FF5733
 
 ## Médias
 
