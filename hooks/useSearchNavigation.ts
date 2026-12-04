@@ -1,12 +1,14 @@
-/**
- * Hook pour la recherche dans la navigation
- * Cherche les éléments spécifiques du portfolio
- */
-import { useMemo, type FormEvent } from 'react';
-import { useState } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import { generateSearchTargets, type SearchTarget } from '@/utils';
+import { useLocale } from '@/contexts/LocaleContext';
 
 const SEARCH_RESULTS_LIMIT = 6;
+function matchesQuery(target: SearchTarget, query: string): boolean {
+  return (
+    target.label.toLowerCase().includes(query) ||
+    target.keywords.some((keyword) => keyword.includes(query))
+  );
+}
 
 type UseSearchNavigationReturn = {
   query: string;
@@ -19,30 +21,20 @@ type UseSearchNavigationReturn = {
 };
 
 export function useSearchNavigation(): UseSearchNavigationReturn {
+  const { locale } = useLocale();
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-
-  // Générer les cibles de recherche basées sur le contenu
-  const searchTargets = useMemo(() => generateSearchTargets(), []);
+  const searchTargets = useMemo(() => generateSearchTargets(locale), [locale]);
 
   const searchResults = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    // Si pas de requête, retourner une liste vide (pas de propositions par défaut)
     if (!normalizedQuery) {
       return [];
     }
 
-    // Chercher les éléments qui correspondent
     return searchTargets
-      .filter((target) => {
-        // Cherche dans le label
-        if (target.label.toLowerCase().includes(normalizedQuery)) {
-          return true;
-        }
-        // Cherche dans les keywords
-        return target.keywords.some((keyword) => keyword.includes(normalizedQuery));
-      })
+      .filter((target) => matchesQuery(target, normalizedQuery))
       .slice(0, SEARCH_RESULTS_LIMIT);
   }, [query, searchTargets]);
 

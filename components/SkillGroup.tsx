@@ -1,10 +1,6 @@
-type SkillGroupProps = {
-  title: string;
-  description?: string;
-  items: string[];
-};
+import type { Skill } from '@/data/profile_template';
 
-export function SkillGroup({ title, description, items }: SkillGroupProps) {
+export function SkillGroup({ title, description, items }: Skill) {
   return (
     <article className="skill-group">
       <h3>{title}</h3>

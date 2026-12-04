@@ -1,20 +1,25 @@
-import { experiences } from '@/data/profile';
+import { portfolioByLocale } from '@/data/profile';
+import { useLocale } from '@/contexts/LocaleContext';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TimelineItem } from '@/components/TimelineItem';
+import { getIndexedSearchTargetId } from '@/utils';
 
 export function ExperiencesSection() {
+  const { locale, t } = useLocale();
+  const { experiences } = portfolioByLocale[locale];
+
   return (
     <section className="section-card" id="experiences">
       <SectionHeader
-        title="Expériences"
-        intro="Des mandats et stages qui démontrent la progression de mon profil sur le terrain."
+        title={t.sections.experience.title}
+        intro={t.sections.experience.intro}
       />
 
       <div className="timeline">
         {experiences.map((item, idx) => (
           <TimelineItem
             key={`${item.period}-${item.title}`}
-            id={`experience-${idx}`}
+            id={getIndexedSearchTargetId('experience', idx)}
             title={item.title}
             period={item.period}
             organization={item.organization}

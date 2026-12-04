@@ -58,6 +58,10 @@ body {
   transition: color 180ms ease, background-color 180ms ease;
 }
 
+html:not([data-locale-ready]) body {
+  visibility: hidden;
+}
+
 a {
   color: var(--text-primary);
   text-decoration: underline;
@@ -198,7 +202,14 @@ main {
   min-width: min(24rem, 100%);
 }
 
-.theme-toggle {
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle,
+.language-toggle {
   min-height: 2.8rem;
   display: inline-flex;
   align-items: center;
@@ -215,7 +226,8 @@ main {
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.language-toggle:hover {
   border-color: var(--accent);
   background: rgba(0, 132, 255, 0.12);
   transform: translateY(-1px);
@@ -961,7 +973,7 @@ p {
     min-width: 100%;
   }
 
-  .theme-toggle {
+  .site-nav__actions {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;

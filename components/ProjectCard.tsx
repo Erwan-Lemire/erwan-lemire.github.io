@@ -1,12 +1,6 @@
-type ProjectCardProps = {
-  title: string;
-  period?: string;
-  organization: string;
-  location?: string;
-  description: string;
-  tasks: string[];
-  tags: string[];
-};
+import type { Project } from '@/data/profile_template';
+
+type ProjectCardProps = Omit<Project, 'link'>;
 
 export function ProjectCard({
   title,

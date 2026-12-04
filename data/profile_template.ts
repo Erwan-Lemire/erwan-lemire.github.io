@@ -59,5 +59,5 @@ export interface Skill {
 
 export interface Language {
   name: string;
-  level: 'Débutant' | 'Intermédiaire' | 'Avancé' | 'Bilingue';
+  level: 'beginner' | 'intermediate' | 'advanced' | 'native';
 }

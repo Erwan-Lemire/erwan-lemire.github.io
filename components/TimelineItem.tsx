@@ -1,13 +1,10 @@
+import type { Experience } from '@/data/profile_template';
+
 type TimelineItemProps = {
-  title: string;
-  period?: string;
-  organization: string;
-  location?: string;
-  description?: string;
-  tasks?: string[];
   id?: string;
-  link?: string; // Lien pour le titre
-};
+  link?: string;
+} & Partial<Pick<Experience, 'description' | 'location' | 'period' | 'tasks'>> &
+  Pick<Experience, 'organization' | 'title'>;
 
 export function TimelineItem({
   title,
@@ -20,7 +17,7 @@ export function TimelineItem({
   link,
 }: TimelineItemProps) {
   const isCompact = !description && !tasks;
-  const hasPeriod = period && period.trim();
+  const hasPeriod = Boolean(period?.trim());
 
   return (
     <article className={`timeline-item ${isCompact ? 'timeline-item--compact' : ''}`} id={id}>

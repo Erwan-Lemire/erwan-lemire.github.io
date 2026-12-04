@@ -1,17 +1,21 @@
-import { profile } from '@/data/profile';
+import { portfolioByLocale } from '@/data/profile';
+import { useLocale } from '@/contexts/LocaleContext';
 import { SectionHeader } from '@/components/SectionHeader';
 
 export function ContactsSection() {
+  const { locale, t } = useLocale();
+  const { profile } = portfolioByLocale[locale];
+
   return (
     <section className="section-card" id="contacts">
       <SectionHeader
-        title="Contacts"
-        intro="Les moyens les plus simples pour me joindre et télécharger mon CV."
+        title={t.sections.contacts.title}
+        intro={t.sections.contacts.intro}
       />
 
       <ul className="contact-list">
         <li>
-          <span>Courriel</span>
+          <span>{t.contacts.email}</span>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </li>
         <li>
@@ -27,9 +31,9 @@ export function ContactsSection() {
           </a>
         </li>
         <li>
-          <span>CV</span>
+          <span>{t.contacts.resume}</span>
           <a href={profile.cvPath} target="_blank" rel="noreferrer">
-            Télécharger le CV
+            {t.contacts.downloadResume}
           </a>
         </li>
       </ul>

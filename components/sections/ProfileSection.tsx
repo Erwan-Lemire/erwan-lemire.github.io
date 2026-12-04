@@ -1,7 +1,11 @@
 import Image from 'next/image';
-import { profile } from '@/data/profile';
+import { portfolioByLocale } from '@/data/profile';
+import { useLocale } from '@/contexts/LocaleContext';
 
 export function ProfileSection() {
+  const { locale, t } = useLocale();
+  const { profile } = portfolioByLocale[locale];
+
   return (
     <section className="hero section-card" id="home">
       <div className="hero__brand">
@@ -11,28 +15,28 @@ export function ProfileSection() {
 
       <div className="profile-grid">
         <article className="info-card">
-          <h3>Informations</h3>
+          <h3>{t.profile.information}</h3>
           <dl className="fact-list">
             <div>
-              <dt>Spécialité</dt>
+              <dt>{t.profile.specialty}</dt>
               <dd>{profile.specialty}</dd>
             </div>
             <div>
-              <dt>Localisation</dt>
+              <dt>{t.profile.location}</dt>
               <dd>{profile.location}</dd>
             </div>
             <div>
-              <dt>Disponibilité</dt>
+              <dt>{t.profile.availability}</dt>
               <dd>{profile.availability}</dd>
             </div>
           </dl>
         </article>
 
         <article className="info-card">
-          <h3>Contacts</h3>
+          <h3>{t.profile.contacts}</h3>
           <ul className="contact-links">
             <li>
-              <span>Courriel</span>
+              <span>{t.profile.email}</span>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </li>
             <li>

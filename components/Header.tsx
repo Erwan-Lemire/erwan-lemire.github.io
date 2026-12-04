@@ -1,35 +1,54 @@
 import Image from 'next/image';
-import { FormEvent, useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore, type FormEvent } from 'react';
+import type { SearchTarget } from '@/utils';
+import { SectionNav } from './SectionNav';
+import { useLocale } from '@/contexts/LocaleContext';
 
 type Theme = 'light' | 'dark';
 
 const THEME_CHANGE_EVENT = 'portfolio-theme-change';
+const THEME_STORAGE_KEY = 'portfolio-theme';
+const LIGHT_COLOR_SCHEME = '(prefers-color-scheme: light)';
+let inMemoryTheme: Theme | undefined;
+
+function getPreferredTheme(): Theme {
+  return window.matchMedia(LIGHT_COLOR_SCHEME).matches ? 'light' : 'dark';
+}
 
 function getStoredTheme(): Theme {
-  const savedTheme = window.localStorage.getItem('portfolio-theme');
-
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    return savedTheme;
+  if (inMemoryTheme) {
+    return inMemoryTheme;
   }
 
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  try {
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      return savedTheme;
+    }
+  } catch {
+    return getPreferredTheme();
+  }
+
+  return getPreferredTheme();
 }
 
 function subscribeToTheme(onStoreChange: () => void) {
-  window.addEventListener('storage', onStoreChange);
-  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY || event.key === null) {
+      inMemoryTheme = undefined;
+      document.documentElement.dataset.theme = getStoredTheme();
+      onStoreChange();
+    }
+  };
 
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
   return () => {
-    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener('storage', handleStorage);
     window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
   };
 }
-
-type SearchTarget = {
-  id: string;
-  label: string;
-  keywords: string[];
-};
 
 type HeaderProps = {
   navVisible: boolean;
@@ -52,24 +71,29 @@ export function Header({
   onSearchSubmit,
   onSearchResultClick,
 }: HeaderProps) {
+  const { locale, setLocale, t } = useLocale();
   const theme = useSyncExternalStore(subscribeToTheme, getStoredTheme, () => 'dark');
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    window.localStorage.setItem('portfolio-theme', nextTheme);
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      inMemoryTheme = undefined;
+    } catch {
+      inMemoryTheme = nextTheme;
+    }
+
+    document.documentElement.dataset.theme = nextTheme;
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (searchOpen) {
-        onSearchOpen(false);
-      }
-    };
+    if (!searchOpen) {
+      return;
+    }
+
+    const handleScroll = () => onSearchOpen(false);
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -77,19 +101,18 @@ export function Header({
 
   return (
     <header className={`site-header ${navVisible ? '' : 'site-header--hidden'}`}>
-      {/* Menu Principal */}
-      <div className={`site-nav section-card`}>
+      <div className="site-nav section-card">
         <div className="site-nav__inner">
-          <a className="brand-lockup" href="#home" aria-label="Retour à l'accueil">
+          <a className="brand-lockup" href="#home" aria-label={t.header.homeLabel}>
             <span className="brand-lockup__mark">
-              <Image src="/assets/brand/logo.png" alt="Logo Erwan Lemire" width={36} height={36} priority />
+              <Image src="/assets/brand/logo.png" alt={t.header.logoAlt} width={36} height={36} priority />
             </span>
             <span className="brand-lockup__text">Erwan Lemire</span>
           </a>
 
           <form className="site-nav__search" onSubmit={onSearchSubmit} role="search">
             <label className="sr-only" htmlFor="portfolio-search">
-              Rechercher
+              {t.header.search}
             </label>
             <div className="search-shell">
               <input
@@ -106,13 +129,13 @@ export function Header({
                     onSearchOpen(false);
                   }
                 }}
-                placeholder="Rechercher"
+                placeholder={t.header.search}
                 autoComplete="off"
               />
-              <button type="submit">Aller</button>
+              <button type="submit">{t.header.submitSearch}</button>
             </div>
             {searchOpen && query.trim().length > 0 && searchResults.length > 0 && (
-              <div className="search-results" aria-label="Résultats de recherche">
+              <div className="search-results" aria-label={t.header.searchResults}>
                 {searchResults.map((result) => (
                   <button
                     key={result.id}
@@ -127,33 +150,36 @@ export function Header({
             )}
           </form>
 
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Activer le mode jour' : 'Activer le mode nuit'}
-            aria-pressed={theme === 'dark'}
-          >
-            <span className="theme-toggle__icon" aria-hidden="true">
-              {theme === 'dark' ? '☀' : '☾'}
-            </span>
-            <span className="theme-toggle__label">{theme === 'dark' ? 'Jour' : 'Nuit'}</span>
-          </button>
+          <div className="site-nav__actions" aria-label={t.header.preferences}>
+            <button
+              type="button"
+              className="language-toggle"
+              onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
+              aria-label={t.header.switchToEnglish}
+              lang={locale === 'fr' ? 'en' : 'fr'}
+              title={t.header.switchToEnglish}
+            >
+              {t.header.englishShort}
+            </button>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? t.header.enableLight : t.header.enableDark}
+              aria-pressed={theme === 'dark'}
+            >
+              <span className="theme-toggle__icon" aria-hidden="true">
+                {theme === 'dark' ? '☀' : '☾'}
+              </span>
+              <span className="theme-toggle__label">
+                {theme === 'dark' ? t.header.light : t.header.dark}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Menu Contextuel des Sections */}
-      <nav className="section-nav" aria-label="Navigation des sections">
-        <div className="section-nav__inner">
-          <a href="#home">Profil</a>
-          <a href="#formations">Formations</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#experiences">Expériences</a>
-          <a href="#projects">Projets</a>
-          <a href="#skills">Compétences</a>
-          <a href="#contacts">Contacts</a>
-        </div>
-      </nav>
+      <SectionNav framed={false} />
     </header>
   );
 }

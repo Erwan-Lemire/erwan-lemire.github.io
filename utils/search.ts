@@ -1,139 +1,127 @@
-import { profile, formations, experiences, projects, skills, languages, certifications } from '@/data/profile';
+import { portfolioByLocale } from '@/data/profile';
+import { translations, type Locale } from '@/i18n/translations';
+import { getIndexedSearchTargetId, type IndexedSearchTarget } from './searchTargetIds';
+import { getProjectsInDisplayOrder } from './projectOrder';
 
 export type SearchTarget = {
   id: string;
   label: string;
   keywords: string[];
-  section: string; // La section parente
+  section: string;
 };
 
-/**
- * Génère dynamiquement les cibles de recherche vers les ÉLÉMENTS SPÉCIFIQUES
- * Au lieu de rediriger vers une section, redirige vers un élément exact
- */
-export function generateSearchTargets(): SearchTarget[] {
-  const targets: SearchTarget[] = [];
+function normalizeKeywords(values: Array<string | undefined>): string[] {
+  return values.filter((value): value is string => Boolean(value)).map((value) => value.toLowerCase());
+}
 
-  // Profil
-  targets.push({
-    id: 'home',
-    label: 'Profil',
-    section: 'profile',
-    keywords: [
-      'profil',
-      profile.name?.toLowerCase() || '',
-      profile.location?.toLowerCase() || '',
-      profile.specialty?.toLowerCase() || '',
-      profile.email?.toLowerCase() || '',
-    ].filter(Boolean),
-  });
+function mapTargets<T>(
+  items: T[],
+  type: IndexedSearchTarget,
+  section: string,
+  getLabel: (item: T) => string,
+  getKeywords: (item: T) => Array<string | undefined>,
+): SearchTarget[] {
+  return items.map((item, index) => ({
+    id: getIndexedSearchTargetId(type, index),
+    label: getLabel(item),
+    section,
+    keywords: normalizeKeywords(getKeywords(item)),
+  }));
+}
 
-  // Formations
-  formations.forEach((formation, idx) => {
-    targets.push({
-      id: `formation-${idx}`,
-      label: formation.title,
-      section: 'formations',
-      keywords: [
-        formation.title.toLowerCase(),
-        formation.organization.toLowerCase(),
-        formation.location?.toLowerCase() || '',
-        formation.period?.toLowerCase() || '',
-      ].filter(Boolean),
-    });
-  });
+export function generateSearchTargets(locale: Locale = 'fr'): SearchTarget[] {
+  const { profile, formations, experiences, projects, skills, languages, certifications } =
+    portfolioByLocale[locale];
+  const t = translations[locale];
 
-  // Certifications
-  certifications.forEach((cert, idx) => {
-    targets.push({
-      id: `certification-${idx}`,
-      label: cert.title,
-      section: 'certifications',
-      keywords: [
-        cert.title.toLowerCase(),
-        cert.issuer?.toLowerCase() || '',
-        cert.date?.toLowerCase() || '',
-      ].filter(Boolean),
-    });
-  });
-
-  // Expériences
-  experiences.forEach((exp, idx) => {
-    targets.push({
-      id: `experience-${idx}`,
-      label: exp.title,
-      section: 'experiences',
-      keywords: [
-        exp.title.toLowerCase(),
-        exp.organization.toLowerCase(),
-        exp.location?.toLowerCase() || '',
-        exp.period?.toLowerCase() || '',
-        exp.description?.toLowerCase() || '',
-        ...(exp.tasks || []).map((t) => t.toLowerCase()),
-      ].filter(Boolean),
-    });
-  });
-
-  // Projets
-  projects.forEach((project, idx) => {
-    targets.push({
-      id: `project-${idx}`,
-      label: project.title,
-      section: 'projects',
-      keywords: [
-        project.title.toLowerCase(),
-        project.organization?.toLowerCase() || '',
-        project.location?.toLowerCase() || '',
-        project.period?.toLowerCase() || '',
-        project.description?.toLowerCase() || '',
-        ...(project.tasks || []).map((t) => t.toLowerCase()),
-        ...(project.tags || []).map((tag) => tag.toLowerCase()),
-      ].filter(Boolean),
-    });
-  });
-
-  // Domaines de compétences
-  skills.forEach((skillGroup, idx) => {
-    targets.push({
-      id: `skill-${idx}`,
-      label: skillGroup.title,
-      section: 'skills',
-      keywords: [
-        skillGroup.title.toLowerCase(),
-        skillGroup.description?.toLowerCase() || '',
-        ...skillGroup.items.map((item) => item.toLowerCase()),
-      ].filter(Boolean),
-    });
-  });
-
-  // Langues
-  languages.forEach((lang, idx) => {
-    targets.push({
-      id: `language-${idx}`,
-      label: `${lang.name} (${lang.level})`,
-      section: 'languages',
-      keywords: [
-        lang.name.toLowerCase(),
-        lang.level.toLowerCase(),
-      ].filter(Boolean),
-    });
-  });
-
-  // Contacts
-  targets.push({
-    id: 'contacts',
-    label: 'Contacts',
-    section: 'contacts',
-    keywords: [
-      'contacts',
-      'contact',
-      'email',
-      profile.email?.toLowerCase() || '',
-      'github',
-      'linkedin',
-      'cv',
-    ].filter(Boolean),
-  });
-
-  return targets;
+  return [
+    {
+      id: 'home',
+      label: t.navigation.profile,
+      section: 'profile',
+      keywords: normalizeKeywords([
+        t.navigation.profile,
+        profile.name,
+        profile.location,
+        profile.specialty,
+        profile.email,
+      ]),
+    },
+    ...mapTargets(
+      formations,
+      'formation',
+      'formations',
+      (formation) => formation.title,
+      (formation) => [
+        formation.title,
+        formation.organization,
+        formation.location,
+        formation.period,
+      ],
+    ),
+    ...mapTargets(
+      certifications,
+      'certification',
+      'certifications',
+      (certification) => certification.title,
+      (certification) => [certification.title, certification.issuer, certification.date],
+    ),
+    ...mapTargets(
+      experiences,
+      'experience',
+      'experiences',
+      (experience) => experience.title,
+      (experience) => [
+        experience.title,
+        experience.organization,
+        experience.location,
+        experience.period,
+        experience.description,
+        ...experience.tasks,
+      ],
+    ),
+    ...mapTargets(
+      getProjectsInDisplayOrder(projects),
+      'project',
+      'projects',
+      (project) => project.title,
+      (project) => [
+        project.title,
+        project.organization,
+        project.location,
+        project.period,
+        project.description,
+        ...project.tasks,
+        ...project.tags,
+      ],
+    ),
+    ...mapTargets(
+      skills,
+      'skill',
+      'skills',
+      (skill) => skill.title,
+      (skill) => [skill.title, skill.description, ...skill.items],
+    ),
+    ...mapTargets(
+      languages,
+      'language',
+      'languages',
+      (language) => `${language.name} (${t.languageLevels[language.level]})`,
+      (language) => [language.name, t.languageLevels[language.level]],
+    ),
+    {
+      id: 'contacts',
+      label: t.navigation.contacts,
+      section: 'contacts',
+      keywords: normalizeKeywords([
+        t.navigation.contacts,
+        'contact',
+        'email',
+        profile.email,
+        'github',
+        'linkedin',
+        t.contacts.resume,
+      ]),
+    },
+  ];
 }
