@@ -11,7 +11,7 @@ export function ProfileSection() {
 
       <div className="profile-grid">
         <article className="info-card">
-          <h3>Détails</h3>
+          <h3>Informations</h3>
           <dl className="fact-list">
             <div>
               <dt>Spécialité</dt>

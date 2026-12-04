@@ -1,5 +1,29 @@
 import Image from 'next/image';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useSyncExternalStore } from 'react';
+
+type Theme = 'light' | 'dark';
+
+const THEME_CHANGE_EVENT = 'portfolio-theme-change';
+
+function getStoredTheme(): Theme {
+  const savedTheme = window.localStorage.getItem('portfolio-theme');
+
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return savedTheme;
+  }
+
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+function subscribeToTheme(onStoreChange: () => void) {
+  window.addEventListener('storage', onStoreChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
+}
 
 type SearchTarget = {
   id: string;
@@ -28,26 +52,16 @@ export function Header({
   onSearchSubmit,
   onSearchResultClick,
 }: HeaderProps) {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+  const theme = useSyncExternalStore(subscribeToTheme, getStoredTheme, () => 'dark');
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem('portfolio-theme');
-    const initialTheme =
-      savedTheme === 'light' || savedTheme === 'dark'
-        ? savedTheme
-        : window.matchMedia('(prefers-color-scheme: light)').matches
-          ? 'light'
-          : 'dark';
-
-    setTheme(initialTheme);
-    document.documentElement.dataset.theme = initialTheme;
-  }, []);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
     window.localStorage.setItem('portfolio-theme', nextTheme);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   useEffect(() => {
