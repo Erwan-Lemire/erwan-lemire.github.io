@@ -16,7 +16,7 @@ export function generateSearchTargets(): SearchTarget[] {
 
   // Profil
   targets.push({
-    id: 'profile',
+    id: 'home',
     label: 'Profil',
     section: 'profile',
     keywords: [

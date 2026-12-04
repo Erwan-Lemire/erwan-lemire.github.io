@@ -11,7 +11,7 @@ export function ProjectsSection() {
       />
 
       <div className="timeline">
-        {projects
+        {[...projects]
           .sort((a, b) => {
             const dateA = parseInt(a.period || '0', 10);
             const dateB = parseInt(b.period || '0', 10);

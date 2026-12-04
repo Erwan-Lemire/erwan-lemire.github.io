@@ -303,6 +303,25 @@ main {
   background: rgba(0, 132, 255, 0.08);
 }
 
+.search-target-highlight {
+  animation: search-target-highlight 2.8s ease-out;
+}
+
+@keyframes search-target-highlight {
+  0%,
+  35% {
+    background-color: rgba(0, 132, 255, 0.24);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(0, 132, 255, 0.35), var(--shadow);
+  }
+
+  100% {
+    background-color: revert;
+    border-color: revert;
+    box-shadow: revert;
+  }
+}
+
 /* ===== TYPOGRAPHY ===== */
 h1,
 h2,
