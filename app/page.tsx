@@ -4,8 +4,9 @@ import { useSearchNavigation, useScrollHide } from '@/hooks';
 import { scrollToSection } from '@/utils';
 import { Header } from '@/components';
 import {
-  HeroSection,
+  ProfileSection,
   FormationsSection,
+  CertificationsSection,
   ExperiencesSection,
   ProjectsSection,
   SkillsSection,
@@ -32,8 +33,9 @@ export default function HomePage() {
         onSearchResultClick={(id) => handleSearchResultClick(id, scrollToSection)}
       />
 
-      <HeroSection />
+      <ProfileSection />
       <FormationsSection />
+      <CertificationsSection />
       <ExperiencesSection />
       <ProjectsSection />
       <SkillsSection />

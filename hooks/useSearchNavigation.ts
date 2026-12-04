@@ -1,9 +1,12 @@
 /**
  * Hook pour la recherche dans la navigation
+ * Cherche les éléments spécifiques du portfolio
  */
 import { useMemo, type FormEvent } from 'react';
 import { useState } from 'react';
-import { SEARCH_TARGETS, SEARCH_RESULTS_LIMIT, type SearchTarget } from '@/constants';
+import { generateSearchTargets, type SearchTarget } from '@/utils';
+
+const SEARCH_RESULTS_LIMIT = 6;
 
 type UseSearchNavigationReturn = {
   query: string;
@@ -19,24 +22,33 @@ export function useSearchNavigation(): UseSearchNavigationReturn {
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
 
+  // Générer les cibles de recherche basées sur le contenu
+  const searchTargets = useMemo(() => generateSearchTargets(), []);
+
   const searchResults = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
+    // Si pas de requête, retourner une liste vide (pas de propositions par défaut)
     if (!normalizedQuery) {
-      return SEARCH_TARGETS.filter((target) => target.id !== 'home').slice(0, SEARCH_RESULTS_LIMIT);
+      return [];
     }
 
-    return SEARCH_TARGETS.filter((target) => {
-      if (target.label.toLowerCase().includes(normalizedQuery)) {
-        return true;
-      }
-      return target.keywords.some((keyword) => keyword.includes(normalizedQuery) || normalizedQuery.includes(keyword));
-    }).slice(0, SEARCH_RESULTS_LIMIT);
-  }, [query]);
+    // Chercher les éléments qui correspondent
+    return searchTargets
+      .filter((target) => {
+        // Cherche dans le label
+        if (target.label.toLowerCase().includes(normalizedQuery)) {
+          return true;
+        }
+        // Cherche dans les keywords
+        return target.keywords.some((keyword) => keyword.includes(normalizedQuery));
+      })
+      .slice(0, SEARCH_RESULTS_LIMIT);
+  }, [query, searchTargets]);
 
   const handleSearchSubmit = (event: FormEvent<HTMLFormElement>, onNavigate: (id: string) => void) => {
     event.preventDefault();
-    const target = searchResults[0] ?? SEARCH_TARGETS[0];
+    const target = searchResults[0] ?? searchTargets[0];
     setSearchOpen(false);
     onNavigate(target.id);
   };

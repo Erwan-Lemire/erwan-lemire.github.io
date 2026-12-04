@@ -11,9 +11,10 @@ export function ExperiencesSection() {
       />
 
       <div className="timeline">
-        {experiences.map((item) => (
+        {experiences.map((item, idx) => (
           <TimelineItem
             key={`${item.period}-${item.title}`}
+            id={`experience-${idx}`}
             title={item.title}
             period={item.period}
             organization={item.organization}

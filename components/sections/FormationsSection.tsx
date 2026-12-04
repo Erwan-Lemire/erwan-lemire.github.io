@@ -11,9 +11,10 @@ export function FormationsSection() {
       />
 
       <div className="timeline">
-        {formations.map((item) => (
+        {formations.map((item, idx) => (
           <TimelineItem
             key={item.title}
+            id={`formation-${idx}`}
             title={item.title}
             period={item.period}
             organization={item.organization}

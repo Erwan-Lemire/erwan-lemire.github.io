@@ -14,10 +14,10 @@ import type {
 export const profile: Profile = {
   name: 'Erwan Lemire',
   summary:
-    'Diplômé en génie des technologies de l\'information à l\'ÉTS Montréal, avec un profil orienté réseau et cybersécurité. J\'aime structurer des solutions claires, documentées et maintenables.',
+    "Diplômé en génie des technologies de l'information à l'ÉTS Montréal, avec un profil orienté réseau et cybersécurité. J'aime structurer des solutions claires, documentées et maintenables.",
   location: 'Montréal, Québec',
   specialty: 'Réseau et cybersécurité',
-  availability: 'Ouvert aux opportunités de fin d\'études et d\'entrée en poste',
+  availability: "Ouvert aux opportunités de fin d'études et d'entrée en poste",
   email: 'erwan.lemire1@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/erwan-lemire-630675254/',
   githubUrl: 'https://github.com/Erwan-Lemire',
@@ -27,13 +27,13 @@ export const profile: Profile = {
 export const formations: Formation[] = [
   {
     period: '2026',
-    title: 'Baccalauréat en génie des technologies de l\'information',
+    title: "Baccalauréat en génie des technologies de l'information",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
   },
   {
     period: '2022',
-    title: 'DEC en techniques de l\'informatique - Spécialisation : Réseaux et sécurité informatiques',
+    title: "DEC en techniques de l'informatique - Spécialisation : Réseaux et sécurité informatiques",
     organization: 'Collège Montmorency',
     location: 'Laval',
   },
@@ -47,9 +47,10 @@ export const formations: Formation[] = [
 
 export const certifications: Certification[] = [
   {
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    date: '2024',
+    title: 'Certificat professionnel sur les essentiels de Microsoft Security',
+    issuer: 'LinkedIn Learning & Microsoft',
+    date: '2026-11-06',
+    link: 'https://www.linkedin.com/learning/certificates/3f8ddaa514df8ecf97906897cec90efc9898cc6e876f4d3fa3a5b2b2a7000fcc?trk=share_certificate',
   },
 ];
 
@@ -60,12 +61,12 @@ export const experiences: Experience[] = [
     organization: 'Kinessor Groupe-Conseils',
     location: 'Montréal',
     description:
-      'Stage en réseau chargé de l\'intégration de solutions de documentation et d\'audit réseau.',
+      "Stage en réseau chargé de l'intégration de solutions de documentation et d'audit réseau.",
     tasks: [
-      'Déployer et migrer un wiki d\'entreprise auto-hébergé pour améliorer le support et la documentation',
-      'Implémenter un logiciel de supervision réseau pour la surveillance proactive',
-      'Automatiser l\'analyse des configurations réseaux pour l\'audit',
-      'Effectuer la validation et la documentation complète du câblage réseau sur site',
+      "Déployer et migrer un wiki d'entreprise auto-hébergé pour améliorer le support et la documentation",
+      "Implémenter un logiciel de supervision réseau pour la surveillance proactive",
+      "Automatiser l'analyse des configurations réseaux pour l'audit",
+      "Effectuer la validation et la documentation complète du câblage réseau sur site",
     ],
     type: 'stage',
   },
@@ -75,12 +76,12 @@ export const experiences: Experience[] = [
     organization: 'Kinessor Groupe-Conseils',
     location: 'Montréal',
     description:
-      'Stage en télécommunication chargé de l\'optimisation et de la documentation des réseaux clients multisites.',
+      "Stage en télécommunication chargé de l'optimisation et de la documentation des réseaux clients multisites.",
     tasks: [
       'Établir un standard de schématisation réseau pour les équipes',
       'Créer un processus de documentation logicielle structuré',
       'Assister des interventions techniques sur des réseaux clients multisites',
-      'Réaliser des études de site Wi-Fi pour optimiser le déploiement des points d\'accès',
+      "Réaliser des études de site Wi-Fi pour optimiser le déploiement des points d'accès",
     ],
     type: 'stage',
   },
@@ -92,10 +93,10 @@ export const experiences: Experience[] = [
     description:
       'Stage en gestion de projet en infrastructure TI chargé de la migration de sites SharePoint et de la coordination des équipes techniques.',
     tasks: [
-      'Assurer le suivi de projets d\'infrastructure TI selon les pratiques PMBOK',
-      'Planifier et prioriser les tâches selon les ressources, l\'effort et le temps',
-      'Coordonner les communications entre équipes techniques et parties prenantes',
-      'Migrer des sites SharePoint',
+      "Assurer le suivi de projets d'infrastructure TI selon les pratiques PMBOK",
+      "Planifier et prioriser les tâches selon les ressources, l'effort et le temps",
+      "Coordonner les communications entre équipes techniques et parties prenantes",
+      "Migrer des sites SharePoint",
     ],
     type: 'stage',
   },
@@ -105,11 +106,11 @@ export const experiences: Experience[] = [
     organization: 'MEDIAVORE Interactif',
     location: 'Laval',
     description:
-      'Stage de fin d\'études en réseautique chargé de la cybersécurité et de l\'administration des accès.',
+      "Stage de fin d'études en réseautique chargé de la cybersécurité et de l'administration des accès.",
     tasks: [
       'Développer une politique de cybersécurité et sensibiliser à la cybersécurité',
       'Effectuer une veille technologique et rechercher des solutions informatiques',
-      'Administrer les accès et surveiller l\'utilisation des ressources réseau (politiques AD/GP)',
+      "Administrer les accès et surveiller l'utilisation des ressources réseau (politiques AD/GP)",
       'Mettre en place un gestionnaire de mots de passe centralisé avec SSO/MFA',
       'Assurer un support technique auprès des utilisateurs',
     ],
@@ -119,12 +120,12 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
-    title: 'Extraction des exigences logicielles à l\'aide de LLMs',
+    title: "Extraction des exigences logicielles à l'aide de LLMs",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2026',
     description:
-      'Prototype web pour extraire semi-automatiquement des exigences à partir de normes avioniques, avec comparaison de stratégies d\'inférence.',
+      "Prototype web pour extraire semi-automatiquement des exigences à partir de normes avioniques, avec comparaison de stratégies d'inférence.",
     tasks: [
       'Comparaison zero-shot, few-shot et RAG',
       'API REST FastAPI et interface React/Vite',
@@ -138,9 +139,9 @@ export const projects: Project[] = [
     location: 'Montréal',
     period: 'Été 2026',
     description:
-      "Développer en Next.js/TypeScript un module d’authentification permettant à un client de s'authentifier via Google, GitHub et un fournisseur d'identité maison selon OAuth 2.0 avec PKCE, sans bibliothèque externe de cryptographie.",
+      "Développer en Next.js/TypeScript un module d'authentification permettant à un client de s'authentifier via Google, GitHub et un fournisseur d'identité maison selon OAuth 2.0 avec PKCE, sans bibliothèque externe de cryptographie.",
     tasks: [
-      "Concevoir l’IdP comme serveur d'autorisation (inscription, mots de passe hachés avec scrypt, consentement, codes d'autorisation à usage unique et à durée limitée, validation stricte de client_id/redirect_uri)",
+      "Concevoir l'IdP comme serveur d'autorisation (inscription, mots de passe hachés avec scrypt, consentement, codes d'autorisation à usage unique et à durée limitée, validation stricte de client_id/redirect_uri)",
       "Sécuriser les sessions par cookies signés HMAC-SHA-256 (HttpOnly, SameSite), protéger contre le CSRF et le rejeu (state), et documenter l'architecture par des diagrammes de classes et de séquence UML",
     ],
     tags: ['OAuth', "Python", 'Next.js', 'TypeScript', 'PKCE'],
@@ -167,14 +168,14 @@ export const projects: Project[] = [
     description:
       'Exercice complet de pentest sur deux cibles, avec reconnaissance, identification des services et exploitation de vulnérabilités critiques.',
     tasks: [
-      'Reconnaissance réseau et identification des services avec Nmap et Metasploit',
-      'Exploitation de 6 vulnérabilités critiques et post-exploitation',
-      'Rédaction d\'un rapport de test d\'intrusion complet avec recommandations',
+      "Reconnaissance réseau et identification des services avec Nmap et Metasploit",
+      "Exploitation de 6 vulnérabilités critiques et post-exploitation",
+      "Rédaction d'un rapport de test d'intrusion complet avec recommandations",
     ],
     tags: ['Pentest', 'Nmap', 'Metasploit', "Python"],
   },
   {
-    title: 'Application de visualisation de données météorologique',
+    title: "Application de visualisation de données météorologique",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Automne 2025',
@@ -182,30 +183,30 @@ export const projects: Project[] = [
       'Application web pour visualiser des données météorologiques en temps réel, avec interface graphique et API REST pour la récupération des données.',
     tasks: [
       'Développer une application web full-stack (HTML/CSS/JS + Express.js + MongoDB) affichant des données météorologiques historiques de stations canadiennes avec statistiques.',
-      'Conception et implémentation d\'un back-end REST API 3-tiers avec une base de données orientée documents et utilisant les APIs d\'Environnement Canada.',
+      "Conception et implémentation d'un back-end REST API 3-tiers avec une base de données orientée documents et utilisant les APIs d'Environnement Canada.",
     ],
     tags: ['JavaScript', 'Express.js', 'MongoDB', 'REST API'],
   },
   {
-    title: 'Plan de projet de refonte d\'une plateforme web multi-service',
+    title: "Plan de projet de refonte d'une plateforme web multi-service",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2025',
     description:
-      'Projet de refonte d\'une plateforme web multi-service, incluant l\'intégration de services tiers et la mise en place d\'une architecture modulaire.',
+      "Projet de refonte d'une plateforme web multi-service, incluant l'intégration de services tiers et la mise en place d'une architecture modulaire.",
     tasks: [
-      'Réaliser un plan de projet itératif suivant les principes du PMBOK 6e édition pour la gestion de projet et du SWEBOK version 3.0 pour le cycle de développement logiciel',
-      'Analyser les risques du projet selon un registre et une matrice décisionnelle',
+      "Réaliser un plan de projet itératif suivant les principes du PMBOK 6e édition pour la gestion de projet et du SWEBOK version 3.0 pour le cycle de développement logiciel",
+      "Analyser les risques du projet selon un registre et une matrice décisionnelle",
     ],
     tags: ['Gestion de projet', 'PMBOK', 'SWEBOK', 'Intégration de services'],
   },
   {
-    title: 'Système de gestion d’équipements de chantier',
+    title: "Système de gestion d'équipements de chantier",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2025',
     description:
-      'Application pour gérer les équipements de chantier, avec suivi des disponibilités et maintenance.',
+      "Application pour gérer les équipements de chantier, avec suivi des disponibilités et maintenance.",
     tasks: [
       "Identifier une opportunité d'affaires dans le secteur de la construction liée à la gestion inefficace des équipements spécialisés et concevoir une proposition de valeur structurée via un Business Model Canvas",
       "Formuler et valider des hypothèses d'affaires par des entrevues en discussion ouverte auprès d'entreprises clientes potentielles",
@@ -250,7 +251,7 @@ export const skills: Skill[] = [
     items: [
       'Analyse de vulnérabilités',
       'PTES',
-      'Tests d\'intrusion',
+      "Tests d'intrusion",
       'ACL, MFA, SSO',
       'Modèles STRIDE',
     ],

@@ -1,5 +1,6 @@
-export { HeroSection } from './HeroSection';
+export { ProfileSection } from './ProfileSection';
 export { FormationsSection } from './FormationsSection';
+export { CertificationsSection } from './CertificationsSection';
 export { ExperiencesSection } from './ExperiencesSection';
 export { ProjectsSection } from './ProjectsSection';
 export { SkillsSection } from './SkillsSection';

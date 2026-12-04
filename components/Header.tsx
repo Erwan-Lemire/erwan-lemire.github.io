@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { FormEvent } from 'react';
+import { FormEvent, useEffect } from 'react';
 
 type SearchTarget = {
   id: string;
@@ -28,67 +28,83 @@ export function Header({
   onSearchSubmit,
   onSearchResultClick,
 }: HeaderProps) {
-  return (
-    <header className={`site-nav section-card ${navVisible ? '' : 'site-nav--hidden'}`}>
-      <div className="site-nav__inner">
-        <a className="brand-lockup" href="#home" aria-label="Retour à l'accueil">
-          <span className="brand-lockup__mark">
-            <Image src="/assets/brand/logo.png" alt="Logo Erwan Lemire" width={36} height={36} priority />
-          </span>
-          <span className="brand-lockup__text">Erwan Lemire</span>
-        </a>
+  useEffect(() => {
+    const handleScroll = () => {
+      if (searchOpen) {
+        onSearchOpen(false);
+      }
+    };
 
-        <nav className="site-nav__links" aria-label="Navigation principale">
-          <a href="#home">Accueil</a>
-          <a href="#profile">Profil</a>
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [searchOpen, onSearchOpen]);
+
+  return (
+    <header className={`site-header ${navVisible ? '' : 'site-header--hidden'}`}>
+      {/* Menu Principal */}
+      <div className={`site-nav section-card`}>
+        <div className="site-nav__inner">
+          <a className="brand-lockup" href="#home" aria-label="Retour à l'accueil">
+            <span className="brand-lockup__mark">
+              <Image src="/assets/brand/logo.png" alt="Logo Erwan Lemire" width={36} height={36} priority />
+            </span>
+            <span className="brand-lockup__text">Erwan Lemire</span>
+          </a>
+
+          <form className="site-nav__search" onSubmit={onSearchSubmit} role="search">
+            <label className="sr-only" htmlFor="portfolio-search">
+              Rechercher
+            </label>
+            <div className="search-shell">
+              <input
+                id="portfolio-search"
+                name="portfolio-search"
+                type="search"
+                value={query}
+                onChange={(event) => onQueryChange(event.target.value)}
+                onFocus={() => onSearchOpen(true)}
+                onBlur={(event) => {
+                  const nextTarget = event.relatedTarget;
+
+                  if (!(nextTarget instanceof Node) || !event.currentTarget.form?.contains(nextTarget)) {
+                    onSearchOpen(false);
+                  }
+                }}
+                placeholder="Rechercher"
+                autoComplete="off"
+              />
+              <button type="submit">Aller</button>
+            </div>
+            {searchOpen && query.trim().length > 0 && searchResults.length > 0 && (
+              <div className="search-results" aria-label="Résultats de recherche">
+                {searchResults.map((result) => (
+                  <button
+                    key={result.id}
+                    type="button"
+                    className="search-results__item"
+                    onClick={() => onSearchResultClick(result.id)}
+                  >
+                    <span>{result.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </form>
+        </div>
+      </div>
+
+      {/* Menu Contextuel des Sections */}
+      <nav className="section-nav" aria-label="Navigation des sections">
+        <div className="section-nav__inner">
+          <a href="#home">Profil</a>
           <a href="#formations">Formations</a>
+          <a href="#certifications">Certifications</a>
           <a href="#experiences">Expériences</a>
           <a href="#projects">Projets</a>
           <a href="#skills">Compétences</a>
-          <a href="#languages">Langues</a>
           <a href="#contacts">Contacts</a>
-        </nav>
-
-        <form className="site-nav__search" onSubmit={onSearchSubmit} role="search">
-          <label className="sr-only" htmlFor="portfolio-search">
-            Rechercher
-          </label>
-          <div className="search-shell">
-            <input
-              id="portfolio-search"
-              name="portfolio-search"
-              type="search"
-              value={query}
-              onChange={(event) => onQueryChange(event.target.value)}
-              onFocus={() => onSearchOpen(true)}
-              onBlur={() => {
-                window.setTimeout(() => {
-                  if (!query.trim()) {
-                    onSearchOpen(false);
-                  }
-                }, 120);
-              }}
-              placeholder="Rechercher"
-              autoComplete="off"
-            />
-            <button type="submit">Aller</button>
-          </div>
-          {(searchOpen || query.trim().length > 0) && (
-            <div className="search-results" aria-label="Résultats de recherche">
-              {searchResults.map((result) => (
-                <button
-                  key={result.id}
-                  type="button"
-                  className="search-results__item"
-                  onClick={() => onSearchResultClick(result.id)}
-                >
-                  <span>{result.label}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </form>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }

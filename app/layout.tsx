@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Erwan Lemire - Réseau & Cybersécurité | Portfolio',
-  description: 'Portfolio d\'Erwan Lemire - Finissant en génie des technologies de l\'information orienté réseau et cybersécurité.',
-  keywords: 'réseau, cybersécurité, développement, Montréal, portfolio',
+  title: 'Erwan Lemire | Portfolio',
+  description: "Portfolio d\'Erwan Lemire - Diplômé en génie des technologies de l'information spécialisé en réseau et cybersécurité.",
+  keywords: 'réseau, cybersécurité, ingénierie, portfolio, TI',
   authors: [{ name: 'Erwan Lemire' }],
   icons: {
     icon: '/assets/brand/logo.ico',
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_CA',
     url: 'https://erwan-lemire.github.io',
-    title: 'Erwan Lemire - Réseau & Cybersécurité',
-    description: 'Portfolio d\'Erwan Lemire - Finissant en génie des technologies de l\'information.',
+    title: 'Erwan Lemire | Portfolio',
+    description: "Portfolio d'Erwan Lemire - Diplômé en génie des technologies de l'information.",
   },
 };
 

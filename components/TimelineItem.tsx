@@ -1,10 +1,12 @@
 type TimelineItemProps = {
   title: string;
-  period: string;
+  period?: string;
   organization: string;
   location?: string;
   description?: string;
   tasks?: string[];
+  id?: string;
+  link?: string; // Lien pour le titre
 };
 
 export function TimelineItem({
@@ -14,17 +16,26 @@ export function TimelineItem({
   location,
   description,
   tasks,
+  id,
+  link,
 }: TimelineItemProps) {
   const isCompact = !description && !tasks;
+  const hasPeriod = period && period.trim();
 
   return (
-    <article className={`timeline-item ${isCompact ? 'timeline-item--compact' : ''}`}>
+    <article className={`timeline-item ${isCompact ? 'timeline-item--compact' : ''}`} id={id}>
       <div className="timeline-item__header">
-        <h3>{title}</h3>
-        <p className="timeline-date">{period}</p>
+        {link ? (
+          <a href={link} target="_blank" rel="noreferrer" className="timeline-item__title-link">
+            <h3>{title}</h3>
+          </a>
+        ) : (
+          <h3>{title}</h3>
+        )}
+        {hasPeriod && <p className="timeline-date">{period}</p>}
       </div>
       <div className="timeline-org-row">
-        <p className="timeline-org">{organization}</p>
+        {organization && <p className="timeline-org">{organization}</p>}
         {location && <p className="timeline-location">{location}</p>}
       </div>
       {description && <p className="timeline-description">{description}</p>}

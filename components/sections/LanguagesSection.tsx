@@ -11,8 +11,13 @@ export function LanguagesSection() {
       />
 
       <div className="languages-grid">
-        {languages.map((language) => (
-          <LanguageCard key={language.name} name={language.name} level={language.level} />
+        {languages.map((language, idx) => (
+          <LanguageCard
+            key={language.name}
+            id={`language-${idx}`}
+            name={language.name}
+            level={language.level}
+          />
         ))}
       </div>
     </section>
