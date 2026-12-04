@@ -2,10 +2,12 @@ import { useLocale } from '@/contexts/LocaleContext';
 
 type SectionNavProps = {
   framed?: boolean;
+  homePage?: boolean;
 };
 
-export function SectionNav({ framed = true }: SectionNavProps) {
+export function SectionNav({ framed = true, homePage = true }: SectionNavProps) {
   const { t } = useLocale();
+  const prefix = homePage ? '' : '/';
 
   return (
     <nav
@@ -13,14 +15,14 @@ export function SectionNav({ framed = true }: SectionNavProps) {
       aria-label={t.navigation.label}
     >
       <div className="section-nav__inner">
-        <a href="#home">{t.navigation.profile}</a>
-        <a href="#formations">{t.navigation.education}</a>
-        <a href="#certifications">{t.navigation.certifications}</a>
-        <a href="#experiences">{t.navigation.experience}</a>
-        <a href="#projects">{t.navigation.projects}</a>
-        <a href="#skills">{t.navigation.skills}</a>
-        <a href="#languages">{t.navigation.languages}</a>
-        <a href="#contacts">{t.navigation.contacts}</a>
+        <a href={`${prefix}#home`}>{t.navigation.profile}</a>
+        <a href={`${prefix}#formations`}>{t.navigation.education}</a>
+        <a href={`${prefix}#certifications`}>{t.navigation.certifications}</a>
+        <a href={`${prefix}#experiences`}>{t.navigation.experience}</a>
+        <a href={`${prefix}#projects`}>{t.navigation.projects}</a>
+        <a href={`${prefix}#skills`}>{t.navigation.skills}</a>
+        <a href={`${prefix}#languages`}>{t.navigation.languages}</a>
+        <a href={`${prefix}#contacts`}>{t.navigation.contacts}</a>
       </div>
     </nav>
   );

@@ -2,6 +2,20 @@
 
 Site vitrine développé avec Next.js, TypeScript et export statique pour GitHub Pages.
 
+La page « Parcours », accessible depuis le menu principal, représente le temps en
+jours. Les cartes ont une hauteur minimale pour rester lisibles et les éléments
+simultanés sont placés côte à côte, dans une ligne défilable horizontalement.
+Les colonnes se partagent l'espace selon le nombre de voies nécessaires aux
+éléments simultanés ; l'axe se décale lorsque les deux côtés sont déséquilibrés.
+Les entrées sans dates précises utilisent des repères approximatifs : le 1er juillet
+pour une année seule et le 1er février, avril, juillet ou octobre pour une saison.
+
+Pour afficher une période précise, ajouter `timeline` à l'entrée dans
+`data/portfolio.fr.ts` : `timeline: { start: '2026-01-01', end: '2026-03-25' }`.
+Les dates sont inclusives et au format `YYYY-MM-DD` ; omettre `end` pour une date
+ponctuelle. Le champ `period` (ou `date` pour une certification) reste le libellé
+affiché dans le portfolio. Les données anglaises reprennent ces dates communes.
+
 Auteur : Erwan Lemire
 Date : 2025-07-21
 Version : v1.0.0

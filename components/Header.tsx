@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useSyncExternalStore, type FormEvent } from 'react';
 import type { SearchTarget } from '@/utils';
 import { SectionNav } from './SectionNav';
@@ -51,6 +52,7 @@ function subscribeToTheme(onStoreChange: () => void) {
 }
 
 type HeaderProps = {
+  timelinePage?: boolean;
   navVisible: boolean;
   query: string;
   searchOpen: boolean;
@@ -62,6 +64,7 @@ type HeaderProps = {
 };
 
 export function Header({
+  timelinePage = false,
   navVisible,
   query,
   searchOpen,
@@ -103,12 +106,16 @@ export function Header({
     <header className={`site-header ${navVisible ? '' : 'site-header--hidden'}`}>
       <div className="site-nav section-card">
         <div className="site-nav__inner">
-          <a className="brand-lockup" href="#home" aria-label={t.header.homeLabel}>
+          <a className="brand-lockup" href={timelinePage ? '/#home' : '#home'} aria-label={t.header.homeLabel}>
             <span className="brand-lockup__mark">
               <Image src="/assets/brand/logo.png" alt={t.header.logoAlt} width={36} height={36} priority />
             </span>
             <span className="brand-lockup__text">Erwan Lemire</span>
           </a>
+
+          <Link className="timeline-link" href={timelinePage ? '/' : '/timeline/'}>
+            {timelinePage ? t.timeline.back : t.timeline.title}
+          </Link>
 
           <form className="site-nav__search" onSubmit={onSearchSubmit} role="search">
             <label className="sr-only" htmlFor="portfolio-search">
@@ -179,7 +186,7 @@ export function Header({
         </div>
       </div>
 
-      <SectionNav framed={false} />
+      <SectionNav framed={false} homePage={!timelinePage} />
     </header>
   );
 }

@@ -14,7 +14,13 @@ export interface Profile {
   cvPath: string;
 }
 
+export interface TimelineDates {
+  start: string;
+  end?: string;
+}
+
 export interface Formation {
+  timeline?: TimelineDates;
   period: string;
   title: string;
   organization: string;
@@ -24,6 +30,7 @@ export interface Formation {
 }
 
 export interface Certification {
+  timeline?: TimelineDates;
   title: string;
   issuer: string;
   date: string;
@@ -31,6 +38,7 @@ export interface Certification {
 }
 
 export interface Experience {
+  timeline?: TimelineDates;
   period: string;
   title: string;
   organization: string;
@@ -41,6 +49,7 @@ export interface Experience {
 }
 
 export interface Project {
+  timeline?: TimelineDates;
   title: string;
   organization: string;
   location?: string;

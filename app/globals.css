@@ -144,7 +144,7 @@ main {
   width: min(1120px, calc(100% - 2rem));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
   min-height: var(--nav-height);
@@ -199,7 +199,7 @@ main {
 
 .site-nav__search {
   position: relative;
-  min-width: min(24rem, 100%);
+  min-width: 0;
 }
 
 .site-nav__actions {
@@ -209,7 +209,8 @@ main {
 }
 
 .theme-toggle,
-.language-toggle {
+.language-toggle,
+.timeline-link {
   min-height: 2.8rem;
   display: inline-flex;
   align-items: center;
@@ -227,10 +228,153 @@ main {
 }
 
 .theme-toggle:hover,
-.language-toggle:hover {
+.language-toggle:hover,
+.timeline-link:hover {
   border-color: var(--accent);
   background: rgba(0, 132, 255, 0.12);
   transform: translateY(-1px);
+}
+
+.timeline-link {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* ===== CHRONOLOGICAL OVERVIEW ===== */
+.journey-page {
+  width: min(1600px, calc(100% - 2rem));
+}
+
+.journey__intro {
+  max-width: 52rem;
+  margin-bottom: 2rem;
+}
+
+.journey__intro h1 {
+  margin: 0 0 0.5rem;
+}
+
+.journey__intro p {
+  margin: 0.4rem 0;
+  color: var(--text-secondary);
+}
+
+.journey__scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.journey__scroll:focus-visible,
+.journey-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.journey__layout {
+  margin: 0 auto;
+}
+
+.journey__headings,
+.journey__canvas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 4.5rem repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.journey__headings {
+  padding-bottom: 1rem;
+  text-align: center;
+}
+
+.journey__headings h2 {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.journey__canvas {
+  position: relative;
+}
+
+.journey__column {
+  grid-row: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.journey__lanes {
+  position: relative;
+  height: 100%;
+}
+
+.journey__entry {
+  position: absolute;
+}
+
+.journey__entry .journey-card {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.journey__axis {
+  position: relative;
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.journey__axis::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--accent);
+}
+
+.journey__year {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 0.35rem 0.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.journey__undated {
+  margin-top: 1rem;
+}
+
+.journey__undated > div {
+  margin-top: 1rem;
+}
+
+.journey__undated .journey-card {
+  margin-top: 0.5rem;
+}
+
+.journey-card {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--subtle-bg);
+  overflow-wrap: anywhere;
+}
+
+.journey-card h3 {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.journey-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
 }
 
 .theme-toggle__icon {
@@ -287,12 +431,13 @@ main {
 
 .search-shell {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.5rem;
   align-items: center;
 }
 
 .search-shell input {
+  min-width: 0;
   min-height: 2.8rem;
   padding: 0.8rem 0.95rem;
   border-radius: 999px;
@@ -947,7 +1092,7 @@ p {
   }
 
   .site-nav__inner {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 0.75rem;
     width: min(100% - 1rem, 1120px);
     padding: 0.75rem 0.5rem;
@@ -969,8 +1114,14 @@ p {
   }
 
   .site-nav__search {
-    grid-column: 1 / -1;
-    min-width: 100%;
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  .timeline-link {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .site-nav__actions {
@@ -1063,7 +1214,7 @@ p {
   }
 
   .site-nav__search {
-    min-width: 100%;
+    min-width: 0;
   }
 
   .hero {

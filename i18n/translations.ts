@@ -31,6 +31,12 @@ const fr = {
     languages: 'Langues',
     contacts: 'Contacts',
   },
+  timeline: {
+    title: 'Parcours',
+    back: 'Portfolio',
+    intro: 'Un aperçu chronologique de mes expériences, certifications, formations et projets.',
+    undated: 'Date non précisée',
+  },
   profile: {
     information: 'Informations',
     specialty: 'Spécialité',
@@ -119,6 +125,12 @@ const en: TranslationDictionary = {
     skills: 'Skills',
     languages: 'Languages',
     contacts: 'Contact',
+  },
+  timeline: {
+    title: 'Timeline',
+    back: 'Portfolio',
+    intro: 'A chronological overview of my experience, certifications, education and projects.',
+    undated: 'Date not specified',
   },
   profile: {
     information: 'Information',

@@ -25,6 +25,7 @@ export const formations = [
   {
     id: 'ets-bachelor' as const,
     period: '2026',
+    timeline: { start: '2022-09-01', end: '2026-08-15' },
     title: "Baccalauréat en génie des technologies de l'information",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
@@ -32,6 +33,7 @@ export const formations = [
   {
     id: 'montmorency-dec' as const,
     period: '2022',
+    timeline: { start: '2020-01-22', end: '2022-05-30' },
     title: "DEC en techniques de l'informatique - Spécialisation : Réseaux et sécurité informatiques",
     organization: 'Collège Montmorency',
     location: 'Laval',
@@ -39,6 +41,7 @@ export const formations = [
   {
     id: 'riverains-dep' as const,
     period: '2020',
+    timeline: { start: '2017-08-29', end: '2020-01-09' },
     title: 'DEP en soutien informatique',
     organization: 'Centre de formation professionnelle des Riverains',
     location: 'Repentigny',
@@ -59,6 +62,7 @@ export const experiences = [
   {
     id: 'kinessor-network' as const,
     period: '2025',
+    timeline: { start: '2025-09-02', end: '2025-12-18' },
     title: 'Conseiller en réseau',
     organization: 'Kinessor Groupe-Conseils',
     location: 'Montréal',
@@ -75,6 +79,7 @@ export const experiences = [
   {
     id: 'kinessor-telecommunications' as const,
     period: '2024',
+    timeline: { start: '2024-05-06', end: '2024-08-30' },
     title: 'Conseiller en télécommunications',
     organization: 'Kinessor Groupe-Conseils',
     location: 'Montréal',
@@ -91,6 +96,7 @@ export const experiences = [
   {
     id: 'loto-quebec-projects' as const,
     period: '2023',
+    timeline: { start: '2023-08-28', end: '2023-12-15' },
     title: 'Chargé de projets',
     organization: 'Loto-Québec',
     location: 'Montréal',
@@ -108,6 +114,7 @@ export const experiences = [
   {
     id: 'mediavore-network' as const,
     period: '2022',
+    timeline: { start: '2022-01-24', end: '2022-05-06' },
     title: 'Technicien en réseautique',
     organization: 'MEDIAVORE Interactif',
     location: 'Laval',
@@ -131,6 +138,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2026',
+    timeline: { start: '2026-05-04', end: '2026-08-15' },
     description:
       "Conception et développement d'un prototype web semi-automatique d'extraction d'exigences logicielles à partir de normes avioniques complexes (DO-178C, ARINC-653) à l'aide de grands modèles de langage (LLMs)",
     tasks: [
@@ -145,6 +153,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2026',
+    timeline: { start: '2026-07-10', end: '2026-08-05' },
     description:
       "Développer en Next.js/TypeScript un module d'authentification permettant à un client de s'authentifier via Google, GitHub et un fournisseur d'identité maison selon OAuth 2.0 avec PKCE, sans bibliothèque externe de cryptographie.",
     tasks: [
@@ -159,6 +168,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2026',
+    timeline: { start: '2026-06-05', end: '2026-07-10' },
     description:
       "Analyser les menaces et proposer des mesures de sécurité adaptées.",
     tasks: [
@@ -174,6 +184,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Hiver 2026',
+    timeline: { start: '2026-03-27', end: '2026-04-17' },
     description:
       'Exercice complet de pentest sur deux cibles, avec reconnaissance, identification des services et exploitation de vulnérabilités critiques.',
     tasks: [
@@ -189,6 +200,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Automne 2025',
+    timeline: { start: '2025-09-02', end: '2025-12-07' },
     description:
       'Application web pour visualiser des données météorologiques en temps réel, avec interface graphique et API REST pour la récupération des données.',
     tasks: [
@@ -203,6 +215,8 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2025',
+    // CORRIGER: Site crash quand on entre mal la date
+    timeline: { start: '2025-05-01', end: '2025-08-04' },
     description:
       "Projet de refonte d'une plateforme web multi-service, incluant l'intégration de services tiers et la mise en place d'une architecture modulaire.",
     tasks: [
@@ -217,6 +231,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Été 2025',
+    timeline: { start: '2025-05-01', end: '2025-07-30' },
     description:
       "Application pour gérer les équipements de chantier, avec suivi des disponibilités et maintenance.",
     tasks: [
@@ -232,6 +247,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Automne 2024',
+    timeline: { start: '2024-09-05', end: '2024-12-05' },
     description:
       'Plan pour la transformation numérique des Brasseries Sleeman.',
     tasks: [
@@ -247,6 +263,7 @@ export const projects = [
     organization: 'École de technologie supérieure',
     location: 'Montréal',
     period: 'Hiver 2024',
+    timeline: { start: '2024-03-26', end: '2024-04-16' },
     description:
       'Exercice sur la simulation de réseaux NDN.',
     tasks: [
