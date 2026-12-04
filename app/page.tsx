@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useSearchNavigation, useScrollHide } from '@/hooks';
 import { scrollToSection } from '@/utils';
 import { Header } from '@/components';
@@ -19,6 +20,13 @@ export default function HomePage() {
   const { navVisible } = useScrollHide();
   const { query, searchOpen, searchResults, setQuery, setSearchOpen, handleSearchSubmit, handleSearchResultClick } =
     useSearchNavigation();
+
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (document.getElementById(id)?.classList.contains('timeline-item')) {
+      scrollToSection(id);
+    }
+  }, []);
 
   return (
     <main className="page-shell">

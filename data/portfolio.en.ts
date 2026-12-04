@@ -195,7 +195,7 @@ export const englishPortfolio = {
     ...profile,
     summary: "Information Technology Engineering graduate from ÉTS in Montréal, with a focus on networking and cybersecurity. I enjoy structuring clear, documented, and maintainable solutions.",
     specialty: 'Networking and cybersecurity',
-    availability: 'Open to graduating-student and entry-level opportunities',
+    availability: 'Open for opportunities, including full-time',
   },
   formations: formations.map((item) => ({ ...item, title: formationTitles[item.id] })),
   certifications: certifications.map((item) => ({ ...item, title: certificationTitles[item.id] })),

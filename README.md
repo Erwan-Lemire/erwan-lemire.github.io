@@ -7,6 +7,7 @@ jours. Les cartes ont une hauteur minimale pour rester lisibles et les élément
 simultanés sont placés côte à côte, dans une ligne défilable horizontalement.
 Les colonnes se partagent l'espace selon le nombre de voies nécessaires aux
 éléments simultanés ; l'axe se décale lorsque les deux côtés sont déséquilibrés.
+Un clic sur une carte ouvre l'entrée correspondante du portfolio et la met en évidence.
 Les entrées sans dates précises utilisent des repères approximatifs : le 1er juillet
 pour une année seule et le 1er février, avril, juillet ou octobre pour une saison.
 

@@ -135,7 +135,6 @@ export default function TimelinePage() {
         <div className="journey__intro">
           <h1 id="journey-title">{t.timeline.title}</h1>
           <p>{t.timeline.intro}</p>
-          <p>{t.timeline.note}</p>
         </div>
         {endBoundary !== undefined && (
           <div className="journey__scroll" role="region" aria-label={t.timeline.title} tabIndex={0}>
