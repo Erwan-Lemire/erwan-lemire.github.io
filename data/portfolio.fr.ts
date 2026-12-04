@@ -14,7 +14,7 @@ export const profile: Profile = {
     "Diplômé en génie des technologies de l'information à l'ÉTS à Montréal, avec un profil orienté réseau et cybersécurité. J'aime structurer des solutions claires, documentées et maintenables.",
   location: 'Montréal, Québec',
   specialty: 'Réseau et cybersécurité',
-  availability: "Ouvert aux opportunités à temps plein",
+  availability: "Ouvert aux opportunités, y compris à temps plein",
   email: 'erwan.lemire1@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/erwan-lemire-630675254/',
   githubUrl: 'https://github.com/Erwan-Lemire',
@@ -29,6 +29,7 @@ export const formations = [
     title: "Baccalauréat en génie des technologies de l'information",
     organization: 'École de technologie supérieure',
     location: 'Montréal',
+    link: 'https://www.etsmtl.ca/programmes-formations/baccalaureat-genie-des-ti',
   },
   {
     id: 'montmorency-dec' as const,
@@ -37,6 +38,7 @@ export const formations = [
     title: "DEC en techniques de l'informatique - Spécialisation : Réseaux et sécurité informatiques",
     organization: 'Collège Montmorency',
     location: 'Laval',
+    link: 'https://www.cmontmorency.qc.ca/programmes/nos-programmes-detudes/techniques/techniques-de-linformatique-specialisation-gestion-de-reseaux-informatiques/description-du-programme/',
   },
   {
     id: 'riverains-dep' as const,
@@ -45,6 +47,7 @@ export const formations = [
     title: 'DEP en soutien informatique',
     organization: 'Centre de formation professionnelle des Riverains',
     location: 'Repentigny',
+    link: 'https://lepisc.com/',
   },
 ] satisfies (Formation & { id: string })[];
 

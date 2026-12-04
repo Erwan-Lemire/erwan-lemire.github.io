@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ContactIcon } from '@/components/ContactIcon';
 import { useLocale } from '@/contexts/LocaleContext';
 import { usePortfolio } from '@/hooks/usePortfolio';
 
@@ -37,18 +37,23 @@ export function ProfileSection() {
           <ul className="contact-links">
             <li>
               <span>{t.profile.email}</span>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a className="contact-link" href={`mailto:${profile.email}`}>
+                <ContactIcon type="email" />
+                <span className="contact-link__text">{profile.email}</span>
+              </a>
             </li>
             <li>
               <span>LinkedIn</span>
-              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
-                linkedin.com/in/erwan-lemire
+              <a className="contact-link" href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+                <ContactIcon type="linkedin" />
+                <span className="contact-link__text">linkedin.com/in/erwan-lemire</span>
               </a>
             </li>
             <li>
               <span>GitHub</span>
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                github.com/Erwan-Lemire
+              <a className="contact-link" href={profile.githubUrl} target="_blank" rel="noreferrer">
+                <ContactIcon type="github" />
+                <span className="contact-link__text">github.com/Erwan-Lemire</span>
               </a>
             </li>
           </ul>

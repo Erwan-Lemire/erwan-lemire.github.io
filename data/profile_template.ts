@@ -25,6 +25,7 @@ export interface Formation {
   title: string;
   organization: string;
   location?: string;
+  link?: string;
   gpa?: string;
   details?: string;
 }

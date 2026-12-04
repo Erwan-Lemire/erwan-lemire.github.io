@@ -371,6 +371,15 @@ main {
   font-size: 0.95rem;
 }
 
+.journey-card h3 a {
+  text-decoration: none;
+}
+
+.journey-card h3 a:hover,
+.journey-card h3 a:focus-visible {
+  text-decoration: underline;
+}
+
 .journey-card p {
   margin: 0;
   color: var(--text-secondary);
@@ -647,12 +656,48 @@ p {
   gap: 0.15rem;
 }
 
-.contact-links span {
+.contact-links li > span {
   color: var(--accent);
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-weight: 600;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.contact-icon {
+  display: block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  background-color: currentColor;
+}
+
+.contact-icon--email {
+  -webkit-mask: url('/assets/icons/email.png') center / contain no-repeat;
+  mask: url('/assets/icons/email.png') center / contain no-repeat;
+}
+
+.contact-icon--linkedin {
+  -webkit-mask: url('/assets/icons/linkedin.svg') center / contain no-repeat;
+  mask: url('/assets/icons/linkedin.svg') center / contain no-repeat;
+}
+
+.contact-icon--github {
+  -webkit-mask: url('/assets/icons/github.png') center / contain no-repeat;
+  mask: url('/assets/icons/github.png') center / contain no-repeat;
+}
+
+.contact-link__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ===== SECTIONS ===== */
@@ -981,7 +1026,8 @@ p {
   cursor: pointer;
 }
 
-.timeline-item__title-link:hover h3 {
+.timeline-item__title-link:hover h3,
+.timeline-item__title-link:focus-visible h3 {
   text-decoration: underline;
 }
 
@@ -1040,7 +1086,7 @@ p {
   gap: 0.25rem;
 }
 
-.contact-list span {
+.contact-list li > span {
   color: var(--accent);
   font-size: 0.78rem;
   text-transform: uppercase;

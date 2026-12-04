@@ -168,6 +168,8 @@ export default function HomePage() {
 - `ContactsSection.tsx` - Points de contact additionnels
 - `FooterSection.tsx` - Pied de page
 
+Les liens courriel, GitHub et LinkedIn sont accompagnés d'icônes dans le profil et la section Contacts.
+
 Chaque section :
 - Obtient ses données dans la langue active avec `usePortfolio`
 - Utilise les composants réutilisables
@@ -185,6 +187,7 @@ const { profile, formations, experiences, projects, skills, languages } = portfo
 
 Les sections utilisent `usePortfolio`, et la recherche utilise aussi `getPortfolio` pour accéder aux données de la langue demandée.
 Pour ajouter ou modifier une entrée, conserver son identifiant unique dans le fichier français et renseigner sa traduction avec le même identifiant dans le fichier anglais. Les types vérifient que chaque identifiant possède une traduction.
+Pour associer une page à une formation, renseigner son champ facultatif `link` dans le fichier français ; il est partagé entre les deux langues.
 
 #### 6. **Couche Constantes** (`constants/`)
 

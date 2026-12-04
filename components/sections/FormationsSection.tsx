@@ -2,6 +2,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { usePortfolio } from '@/hooks/usePortfolio';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TimelineItem } from '@/components/TimelineItem';
+import type { Formation } from '@/data/profile_template';
 import { getIndexedSearchTargetId } from '@/utils';
 
 export function FormationsSection() {
@@ -16,7 +17,7 @@ export function FormationsSection() {
       />
 
       <div className="timeline">
-        {formations.map((item, idx) => (
+        {formations.map((item: Formation, idx) => (
           <TimelineItem
             key={item.title}
             id={getIndexedSearchTargetId('formation', idx)}
@@ -24,6 +25,7 @@ export function FormationsSection() {
             period={item.period}
             organization={item.organization}
             location={item.location}
+            link={item.link}
           />
         ))}
       </div>
