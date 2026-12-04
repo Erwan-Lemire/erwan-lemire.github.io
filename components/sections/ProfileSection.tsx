@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import { portfolioByLocale } from '@/data/profile';
 import { useLocale } from '@/contexts/LocaleContext';
+import { usePortfolio } from '@/hooks/usePortfolio';
 
 export function ProfileSection() {
-  const { locale, t } = useLocale();
-  const { profile } = portfolioByLocale[locale];
+  const { t } = useLocale();
+  const { profile } = usePortfolio();
 
   return (
     <section className="hero section-card" id="home">

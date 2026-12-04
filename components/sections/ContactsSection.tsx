@@ -1,10 +1,10 @@
-import { portfolioByLocale } from '@/data/profile';
 import { useLocale } from '@/contexts/LocaleContext';
+import { usePortfolio } from '@/hooks/usePortfolio';
 import { SectionHeader } from '@/components/SectionHeader';
 
 export function ContactsSection() {
-  const { locale, t } = useLocale();
-  const { profile } = portfolioByLocale[locale];
+  const { t } = useLocale();
+  const { profile } = usePortfolio();
 
   return (
     <section className="section-card" id="contacts">

@@ -1,5 +1,6 @@
 /**
- * Hook pour cacher la nav au scroll vers le bas
+ * Cache la navigation au défilement vers le bas et la réaffiche en remontant
+ * ou à proximité du haut de la page.
  */
 
 import { useEffect, useRef, useState } from 'react';

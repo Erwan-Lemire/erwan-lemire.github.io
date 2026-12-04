@@ -1,12 +1,12 @@
-import { portfolioByLocale } from '@/data/profile';
 import { useLocale } from '@/contexts/LocaleContext';
+import { usePortfolio } from '@/hooks/usePortfolio';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TimelineItem } from '@/components/TimelineItem';
 import { getIndexedSearchTargetId } from '@/utils';
 
 export function CertificationsSection() {
-  const { locale, t } = useLocale();
-  const { certifications } = portfolioByLocale[locale];
+  const { t } = useLocale();
+  const { certifications } = usePortfolio();
 
   if (!certifications || certifications.length === 0) {
     return null;

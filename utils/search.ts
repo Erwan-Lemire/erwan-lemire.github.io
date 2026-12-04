@@ -1,4 +1,4 @@
-import { portfolioByLocale } from '@/data/profile';
+import { getPortfolio } from '@/data/portfolio';
 import { translations, type Locale } from '@/i18n/translations';
 import { getIndexedSearchTargetId, type IndexedSearchTarget } from './searchTargetIds';
 import { getProjectsInDisplayOrder } from './projectOrder';
@@ -31,7 +31,7 @@ function mapTargets<T>(
 
 export function generateSearchTargets(locale: Locale = 'fr'): SearchTarget[] {
   const { profile, formations, experiences, projects, skills, languages, certifications } =
-    portfolioByLocale[locale];
+    getPortfolio(locale);
   const t = translations[locale];
 
   return [

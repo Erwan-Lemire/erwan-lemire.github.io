@@ -1,12 +1,12 @@
-import { portfolioByLocale } from '@/data/profile';
 import { useLocale } from '@/contexts/LocaleContext';
+import { usePortfolio } from '@/hooks/usePortfolio';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TimelineItem } from '@/components/TimelineItem';
 import { getIndexedSearchTargetId } from '@/utils';
 
 export function ExperiencesSection() {
-  const { locale, t } = useLocale();
-  const { experiences } = portfolioByLocale[locale];
+  const { t } = useLocale();
+  const { experiences } = usePortfolio();
 
   return (
     <section className="section-card" id="experiences">

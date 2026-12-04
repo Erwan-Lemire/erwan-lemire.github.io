@@ -1,3 +1,7 @@
+/**
+ * Gère la locale et les traductions du site.
+ */
+
 'use client';
 
 import {

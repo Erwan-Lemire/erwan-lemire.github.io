@@ -53,10 +53,13 @@ Version : v1.0.0
 │   │   └── FooterSection.tsx
 │   └── [Composants réutilisables] # TimelineItem, ProjectCard, etc.
 ├── hooks/                   # Hooks personnalisés
+│   ├── usePortfolio.ts      # Données pour la langue active
 │   ├── useSearchNavigation.ts
 │   └── useScrollHide.ts
 ├── data/                    # Données du portfolio
-│   └── profile.ts           # Source unique de vérité
+│   ├── portfolio.fr.ts      # Données françaises et champs communs
+│   ├── portfolio.en.ts      # Traductions anglaises
+│   └── portfolio.ts         # Accès aux données par langue
 ├── constants/               # Constantes globales
 │   └── navigation.ts        # Cibles de recherche et configurations
 ├── utils/                   # Fonctions utilitaires
@@ -80,7 +83,7 @@ HomePage (44 lignes)
   ├─→ Header Component (Navigation + Recherche)
   │
   └─→ 8 Sections Indépendantes
-       └─ Chaque section importe ses propres données
+       └─ Chaque section accède aux données par usePortfolio
 ```
 
 ### Couches architecturales
@@ -108,6 +111,8 @@ export default function HomePage() {
 ```
 
 #### 2. **Couche Hooks Personnalisés** (`hooks/`)
+
+**`usePortfolio.ts`** - Fournit les données du portfolio dans la langue active via `getPortfolio`.
 
 **`useSearchNavigation.ts`** - Gère toute la logique de recherche
 - État : `query`, `searchOpen`, `searchResults`
@@ -149,30 +154,22 @@ export default function HomePage() {
 - `FooterSection.tsx` - Pied de page
 
 Chaque section :
-- Importe ses données directement depuis `data/profile`
+- Obtient ses données dans la langue active avec `usePortfolio`
 - Utilise les composants réutilisables
 - Rend sans dépendre de props complexes de HomePage
 
 #### 5. **Couche Données** (`data/`)
 
-**`profile.ts`** - Source unique de vérité
+**`portfolio.fr.ts`** contient les données françaises et les champs communs ; **`portfolio.en.ts`** contient les traductions anglaises. **`portfolio.ts`** fournit l'accès par langue.
 ```typescript
-export const profile = {
-  name: "Erwan Lemire",
-  summary: "...",
-  location: "...",
-  specialty: "...",
-  availability: "...",
-  formations: [ {...} ],
-  experiences: [ {...} ],
-  projects: [ {...} ],
-  skills: [ {...} ],
-  languages: [ {...} ],
-  // ...
-};
+import { getPortfolio } from '@/data/portfolio';
+
+const portfolio = getPortfolio('fr');
+const { profile, formations, experiences, projects, skills, languages } = portfolio;
 ```
 
-**Avantage** : Toutes les sections lisent du même objet → cohérence garantie
+Les sections utilisent `usePortfolio`, et la recherche utilise aussi `getPortfolio` pour accéder aux données de la langue demandée.
+Pour ajouter ou modifier une entrée, conserver son identifiant unique dans le fichier français et renseigner sa traduction avec le même identifiant dans le fichier anglais. Les types vérifient que chaque identifiant possède une traduction.
 
 #### 6. **Couche Constantes** (`constants/`)
 
@@ -221,7 +218,7 @@ export function scrollToSection(id: string): void {
 - **DRY (Don't Repeat Yourself)** : Les hooks et composants sont réutilisables
 - **Composition over Inheritance** : Structure modulaire
 - **Separation of Concerns** : Logique métier (hooks) vs UI (composants)
-- **Single Source of Truth** : Un seul fichier `profile.ts`
+- **Source centralisée** : un fichier par langue et un point d'accès commun
 
 ## 3. Prérequis
 
