@@ -9,10 +9,31 @@
   --text-secondary: #cccccc;
   --accent: #0084ff;
   --accent-hover: #ff5733;
+  --card-bg: rgba(42, 42, 42, 0.5);
+  --nav-bg: rgba(30, 30, 30, 0.95);
+  --menu-bg: rgba(30, 30, 30, 0.98);
+  --subtle-bg: rgba(255, 255, 255, 0.03);
+  --control-bg: rgba(255, 255, 255, 0.04);
   --line: rgba(255, 255, 255, 0.1);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
   --header-height: 8.25rem;
   --nav-height: 5rem;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f7fb;
+  --bg-soft: #ffffff;
+  --text-primary: #162033;
+  --text-secondary: #526079;
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --nav-bg: rgba(250, 252, 255, 0.96);
+  --menu-bg: rgba(255, 255, 255, 0.99);
+  --subtle-bg: rgba(17, 38, 75, 0.045);
+  --control-bg: rgba(17, 38, 75, 0.055);
+  --line: rgba(17, 38, 75, 0.13);
+  --shadow: 0 20px 55px rgba(35, 55, 90, 0.14);
+  color-scheme: light;
 }
 
 * {
@@ -34,6 +55,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.5;
+  transition: color 180ms ease, background-color 180ms ease;
 }
 
 a {
@@ -74,7 +96,7 @@ main {
 
 /* ===== CARDS & CONTAINERS ===== */
 .section-card {
-  background: rgba(42, 42, 42, 0.5);
+  background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 1.5rem;
@@ -109,7 +131,7 @@ main {
   border-left: 0;
   border-right: 0;
   border-top: 0;
-  background: rgba(30, 30, 30, 0.95);
+  background: var(--nav-bg);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
@@ -142,7 +164,7 @@ main {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--control-bg);
   border: 1px solid var(--line);
 }
 
@@ -176,6 +198,34 @@ main {
   min-width: min(24rem, 100%);
 }
 
+.theme-toggle {
+  min-height: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--control-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: rgba(0, 132, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.theme-toggle__icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
 /* ===== SECTION NAVIGATION ===== */
 .section-nav {
   position: relative;
@@ -186,7 +236,7 @@ main {
   border-left: 0;
   border-right: 0;
   border-top: 0;
-  background: rgba(30, 30, 30, 0.95);
+  background: var(--nav-bg);
   backdrop-filter: blur(18px);
   padding: 0;
   border-bottom: 1px solid var(--line);
@@ -235,7 +285,7 @@ main {
   padding: 0.8rem 0.95rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--control-bg);
   color: var(--text-primary);
   font: inherit;
   font-family: Arial, Helvetica, sans-serif;
@@ -278,7 +328,7 @@ main {
   padding: 0.65rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: rgba(30, 30, 30, 0.98);
+  background: var(--menu-bg);
   box-shadow: var(--shadow);
   z-index: 10;
 }
@@ -291,7 +341,7 @@ main {
   padding: 0.75rem 0.9rem;
   border: 1px solid transparent;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-bg);
   color: var(--text-primary);
   text-align: left;
   cursor: pointer;
@@ -388,7 +438,7 @@ p {
 .info-card {
   padding: 1.1rem;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-bg);
   border: 1px solid var(--line);
 }
 
@@ -478,7 +528,7 @@ p {
 .skill-group {
   padding: 1rem;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-bg);
   border: 1px solid var(--line);
 }
 
@@ -530,7 +580,7 @@ p {
 
 .project-card {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-bg);
   border-radius: 20px;
   padding: 1.25rem;
   transition: border-color 160ms ease, background-color 160ms ease;
@@ -787,7 +837,7 @@ p {
 
 .language-card {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--subtle-bg);
   border-radius: 20px;
   padding: 1.25rem;
   transition: border-color 160ms ease, background-color 160ms ease;
@@ -885,7 +935,7 @@ p {
   }
 
   .site-nav__inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto 1fr;
     gap: 0.75rem;
     width: min(100% - 1rem, 1120px);
     padding: 0.75rem 0.5rem;
@@ -907,7 +957,14 @@ p {
   }
 
   .site-nav__search {
+    grid-column: 1 / -1;
     min-width: 100%;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
   }
 
   .timeline-item__header {

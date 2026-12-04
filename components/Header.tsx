@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { FormEvent, useEffect } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 
 type SearchTarget = {
   id: string;
@@ -28,6 +28,28 @@ export function Header({
   onSearchSubmit,
   onSearchResultClick,
 }: HeaderProps) {
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem('portfolio-theme');
+    const initialTheme =
+      savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : window.matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark';
+
+    setTheme(initialTheme);
+    document.documentElement.dataset.theme = initialTheme;
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem('portfolio-theme', nextTheme);
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       if (searchOpen) {
@@ -90,6 +112,19 @@ export function Header({
               </div>
             )}
           </form>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Activer le mode jour' : 'Activer le mode nuit'}
+            aria-pressed={theme === 'dark'}
+          >
+            <span className="theme-toggle__icon" aria-hidden="true">
+              {theme === 'dark' ? '☀' : '☾'}
+            </span>
+            <span className="theme-toggle__label">{theme === 'dark' ? 'Jour' : 'Nuit'}</span>
+          </button>
         </div>
       </div>
 

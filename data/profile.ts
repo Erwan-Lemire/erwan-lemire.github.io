@@ -14,14 +14,14 @@ import type {
 export const profile: Profile = {
   name: 'Erwan Lemire',
   summary:
-    "Diplômé en génie des technologies de l'information à l'ÉTS Montréal, avec un profil orienté réseau et cybersécurité. J'aime structurer des solutions claires, documentées et maintenables.",
+    "Diplômé en génie des technologies de l'information à l'ÉTS à Montréal, avec un profil orienté réseau et cybersécurité. J'aime structurer des solutions claires, documentées et maintenables.",
   location: 'Montréal, Québec',
   specialty: 'Réseau et cybersécurité',
   availability: "Ouvert aux opportunités de fin d'études et d'entrée en poste",
   email: 'erwan.lemire1@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/erwan-lemire-630675254/',
   githubUrl: 'https://github.com/Erwan-Lemire',
-  cvPath: '/documents/erwan_lemire_cv.pdf',
+  cvPath: '/documents/Erwan_Lemire_CV.pdf',
 };
 
 export const formations: Formation[] = [
