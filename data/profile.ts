@@ -343,7 +343,7 @@ const englishFormations: Formation[] = formations.map((item, index) => ({
   ...item,
   ...[
     { title: "Bachelor's in Information Technology Engineering" },
-    { title: 'DEC in Computer Science — Networking and Computer Security specialization' },
+    { title: 'DEC in Computer Science - Specialization: Networking and Computer Security' },
     { title: 'DEP in Computer Support' },
   ][index],
 }));
@@ -357,7 +357,7 @@ const englishExperiences: Experience[] = experiences.map((item, index) => ({
   ...item,
   ...[
     {
-      title: 'Network Consultant',
+      title: 'Network Advisor',
       description:
         'Network internship focused on integrating network documentation and audit solutions.',
       tasks: [
@@ -368,7 +368,7 @@ const englishExperiences: Experience[] = experiences.map((item, index) => ({
       ],
     },
     {
-      title: 'Telecommunications Consultant',
+      title: 'Telecommunications Advisor',
       description:
         'Telecommunications internship focused on optimizing and documenting client multisite networks.',
       tasks: [
@@ -379,7 +379,7 @@ const englishExperiences: Experience[] = experiences.map((item, index) => ({
       ],
     },
     {
-      title: 'Project Coordinator',
+      title: 'Project Manager',
       description:
         'IT infrastructure project management internship focused on monitoring projects and coordinating technical teams.',
       tasks: [
