@@ -13,32 +13,222 @@ Version : v1.0.0
 - [Portfolio de Erwan Lemire](#portfolio-de-erwan-lemire)
   - [Table des matières](#table-des-matières)
   - [1. Structure](#1-structure)
-  - [1. Prérequis](#1-prérequis)
-  - [2. Installation](#2-installation)
-  - [3. Démarrage](#3-démarrage)
-  - [4. Build de production](#4-build-de-production)
-  - [5. Replublication sur GitHub Pages](#5-replublication-sur-github-pages)
-  - [6. Scripts](#6-scripts)
-  - [7. Ressources](#7-ressources)
+  - [2. Architecture](#2-architecture)
+    - [Vue d'ensemble](#vue-densemble)
+    - [Couches architecturales](#couches-architecturales)
+      - [1. **Couche Présentation** (`app/page.tsx`)](#1-couche-présentation-apppagetsx)
+      - [2. **Couche Hooks Personnalisés** (`hooks/`)](#2-couche-hooks-personnalisés-hooks)
+      - [3. **Couche Composants** (`components/`)](#3-couche-composants-components)
+      - [4. **Couche Sections** (`components/sections/`)](#4-couche-sections-componentssections)
+      - [5. **Couche Données** (`data/`)](#5-couche-données-data)
+      - [6. **Couche Constantes** (`constants/`)](#6-couche-constantes-constants)
+      - [7. **Couche Utilitaires** (`utils/`)](#7-couche-utilitaires-utils)
+    - [Flux de données](#flux-de-données)
+    - [Principes appliqués](#principes-appliqués)
+  - [3. Prérequis](#3-prérequis)
+  - [4. Installation](#4-installation)
+  - [5. Démarrage](#5-démarrage)
+  - [6. Build de production](#6-build-de-production)
+  - [7. Republication sur GitHub Pages](#7-republication-sur-github-pages)
+  - [8. Scripts](#8-scripts)
+  - [9. Ressources](#9-ressources)
 
 ## 1. Structure
 
 ```text
-├── app/                # App Router Next.js
-    ├── globals.css     # Styles globaux
-    ├── layout.tsx      # Layout global
-    └── page.tsx        # Page d'accueil
-├── data/               # Contenu du portfolio
-├── public/assets/      # PDF et autres fichiers statiques servis par Next.js
-└── .github/workflows/  # Déploiement GitHub Pages
+├── app/                      # App Router Next.js
+│   ├── globals.css          # Styles globaux
+│   ├── layout.tsx           # Layout global
+│   └── page.tsx             # Page d'accueil (44 lignes)
+├── components/              # Composants React
+│   ├── Header.tsx           # En-tête avec navigation et recherche
+│   ├── sections/            # Sections principales du portfolio
+│   │   ├── HeroSection.tsx
+│   │   ├── FormationsSection.tsx
+│   │   ├── ExperiencesSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── SkillsSection.tsx
+│   │   ├── LanguagesSection.tsx
+│   │   ├── ContactsSection.tsx
+│   │   └── FooterSection.tsx
+│   └── [Composants réutilisables] # TimelineItem, ProjectCard, etc.
+├── hooks/                   # Hooks personnalisés
+│   ├── useSearchNavigation.ts
+│   └── useScrollHide.ts
+├── data/                    # Données du portfolio
+│   └── profile.ts           # Source unique de vérité
+├── constants/               # Constantes globales
+│   └── navigation.ts        # Cibles de recherche et configurations
+├── utils/                   # Fonctions utilitaires
+│   └── scroll.ts            # Helpers de scrolling
+├── public/assets/           # PDF et fichiers statiques
+└── .github/workflows/       # Déploiement GitHub Pages
 ```
 
-## 1. Prérequis
+## 2. Architecture
+
+### Vue d'ensemble
+
+L'architecture utilise une **séparation des responsabilités en couches** pour maintenir le code maintenable et scalable.
+
+```
+HomePage (44 lignes)
+  ├─→ Hooks Personnalisés (Logique métier)
+  │    ├─ useSearchNavigation (Gestion recherche)
+  │    └─ useScrollHide (Gestion visibilité header)
+  │
+  ├─→ Header Component (Navigation + Recherche)
+  │
+  └─→ 8 Sections Indépendantes
+       └─ Chaque section importe ses propres données
+```
+
+### Couches architecturales
+
+#### 1. **Couche Présentation** (`app/page.tsx`)
+- Composant principal très simple (44 lignes)
+- Charge les hooks pour la logique
+- Instancie les sections indépendantes
+- Orchestre l'affichage du Header
+
+```typescript
+export default function HomePage() {
+  const { navVisible } = useScrollHide();
+  const { query, searchOpen, searchResults, ... } = useSearchNavigation();
+
+  return (
+    <main>
+      <Header {...props} />
+      <HeroSection />
+      <FormationsSection />
+      {/* ... 6 autres sections */}
+    </main>
+  );
+}
+```
+
+#### 2. **Couche Hooks Personnalisés** (`hooks/`)
+
+**`useSearchNavigation.ts`** - Gère toute la logique de recherche
+- État : `query`, `searchOpen`, `searchResults`
+- Filtre les résultats en temps réel sur `label` et `keywords`
+- Mémoïse les résultats pour optimiser les performances
+- Fournit les handlers : `handleSearchSubmit`, `handleSearchResultClick`
+
+**`useScrollHide.ts`** - Gère la visibilité du header
+- Écoute les événements scroll en mode passif
+- Compare la position de scroll pour détecter direction (haut/bas)
+- Affiche le header si scroll up ou proche du top (< 96px)
+- Cache le header si scroll down
+
+#### 3. **Couche Composants** (`components/`)
+
+**Header.tsx** (95 lignes)
+- Reçoit l'état et les handlers depuis HomePage via props
+- Logo et navigation principale (8 liens)
+- Formulaire de recherche avec dropdown de résultats
+- Classe CSS conditionnelle pour animation de cachage
+
+**Composants Réutilisables**
+- `TimelineItem.tsx` - Élément timeline (expériences, formations)
+- `ProjectCard.tsx` - Carte de projet
+- `SkillGroup.tsx` - Groupes de compétences
+- `LanguageCard.tsx` - Cartes de langue
+- `SectionHeader.tsx` - En-têtes de sections
+
+#### 4. **Couche Sections** (`components/sections/`)
+
+8 sections **complètement indépendantes** :
+- `HeroSection.tsx` - Profil + détails + contacts directs
+- `FormationsSection.tsx` - Timeline des formations
+- `ExperiencesSection.tsx` - Timeline des expériences professionnelles
+- `ProjectsSection.tsx` - Galerie de projets
+- `SkillsSection.tsx` - Groupes de compétences par catégorie
+- `LanguagesSection.tsx` - Langues maîtrisées
+- `ContactsSection.tsx` - Points de contact additionnels
+- `FooterSection.tsx` - Pied de page
+
+Chaque section :
+- Importe ses données directement depuis `data/profile`
+- Utilise les composants réutilisables
+- Rend sans dépendre de props complexes de HomePage
+
+#### 5. **Couche Données** (`data/`)
+
+**`profile.ts`** - Source unique de vérité
+```typescript
+export const profile = {
+  name: "Erwan Lemire",
+  summary: "...",
+  location: "...",
+  specialty: "...",
+  availability: "...",
+  formations: [ {...} ],
+  experiences: [ {...} ],
+  projects: [ {...} ],
+  skills: [ {...} ],
+  languages: [ {...} ],
+  // ...
+};
+```
+
+**Avantage** : Toutes les sections lisent du même objet → cohérence garantie
+
+#### 6. **Couche Constantes** (`constants/`)
+
+**`navigation.ts`** - Centralise les configurations
+```typescript
+export const SEARCH_TARGETS = [
+  { id: 'home', label: 'Accueil', keywords: [...] },
+  { id: 'formations', label: 'Formations', keywords: [...] },
+  // ... 8 cibles au total
+];
+export const SCROLL_HIDE_THRESHOLD = 96;      // px
+export const SEARCH_RESULTS_LIMIT = 6;        // résultats max
+```
+
+#### 7. **Couche Utilitaires** (`utils/`)
+
+**`scroll.ts`** - Helpers réutilisables
+```typescript
+export function scrollToSection(id: string): void {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+```
+
+### Flux de données
+
+```
+1. User interagit avec Header
+        ↓
+2. Callback déclenche handler dans HomePage
+        ↓
+3. Hook met à jour l'état (useSearchNavigation)
+        ↓
+4. HomePage re-render avec nouvel état
+        ↓
+5. Header re-render avec nouvelles props
+        ↓
+6. Sections restent stables (données statiques)
+```
+
+### Principes appliqués
+
+- **Single Responsibility Principle** : Chaque composant/hook a une responsabilité unique
+- **DRY (Don't Repeat Yourself)** : Les hooks et composants sont réutilisables
+- **Composition over Inheritance** : Structure modulaire
+- **Separation of Concerns** : Logique métier (hooks) vs UI (composants)
+- **Single Source of Truth** : Un seul fichier `profile.ts`
+
+## 3. Prérequis
 
 - Node.js 20 ou plus récent
 - npm
 
-## 2. Installation
+## 4. Installation
 
 Installer les dépendances avec la commande suivante :
 
@@ -46,7 +236,7 @@ Installer les dépendances avec la commande suivante :
 npm install
 ```
 
-## 3. Démarrage
+## 5. Démarrage
 
 Lancer le serveur de développement avec la commande suivante :
 
@@ -57,7 +247,7 @@ npm run dev
 Ouvrir ensuite dans le navigateur le lien suivant :
 - http://localhost:3000
 
-## 4. Build de production
+## 6. Build de production
 
 Générer le site statique :
 
@@ -67,16 +257,16 @@ npm run build
 
 Le site exporté est généré dans `out/` et peut être publié sur GitHub Pages.
 
-## 5. Replublication sur GitHub Pages
+## 7. Republication sur GitHub Pages
 
 - Modifier les fichiers dans le projet.
 - Lancer le site en local avec `npm run dev` pour vérifier le rendu.
-- Quand c’est bon, faire `git add`, `git commit`, puis `git push` sur la branche surveillée par GitHub Actions, généralement `main`.
+- Quand c’est bon, faire `git add`, `git commit`, puis `git push` sur la branche surveillée par GitHub Actions, soit `main`.
 - GitHub Actions rebuild automatiquement le site et redéploie GitHub Pages.
 
 ---
 
-## 6. Scripts
+## 8. Scripts
 
 | Commande        | Description                          |
 |-----------------|--------------------------------------|
@@ -86,7 +276,7 @@ Le site exporté est généré dans `out/` et peut être publié sur GitHub Page
 
 ---
 
-## 7. Ressources
+## 9. Ressources
 - [Next.js](https://nextjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [GitHub Pages](https://pages.github.com/)

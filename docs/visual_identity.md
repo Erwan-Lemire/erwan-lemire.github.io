@@ -2,11 +2,15 @@
 
 Le guide du style est un document qui décrit les conventions et les bonnes pratiques à suivre lors de la rédaction de contenu pour le portfolio. Il vise à assurer la cohérence, la clarté et la lisibilité du contenu.
 
+---
+
 ## Couleurs
 
 Palette de couleurs :
 - Couleur principale : #1E1E1E (fond sombre)
 - Couleur secondaire : #FFFFFF (texte)
+
+---
 
 ## Typographie
 
@@ -27,7 +31,17 @@ Texte :
 
 Hyperlien : 
 - Couleur : Blanc #FFFFFF
-- Comportement : Au survol, le texte est souligné et la couleur change pour #FF5733
+- Décoration : Souligné
+- Comportement : Au survol, la couleur change pour #FF5733
+
+Liste à puces :
+- Puce : Cercle
+- Couleur : Blanc sur fond sombre #ffffff
+- Interligne : 1,5 pt
+- Alignement : Justifié
+- Ordre : Les éléments de la liste sont triés par ordre alphabétique.
+
+---
 
 ## Médias
 

@@ -1,0 +1,63 @@
+// data/profile_template.ts
+// ============= TYPES / INTERFACES =============
+
+export interface Profile {
+  name: string;
+  summary: string;
+  location: string;
+  specialty: string;
+  availability: string;
+  email: string;
+  phone?: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  cvPath: string;
+}
+
+export interface Formation {
+  period: string;
+  title: string;
+  organization: string;
+  location?: string;
+  gpa?: string;
+  details?: string;
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  link?: string;
+}
+
+export interface Experience {
+  period: string;
+  title: string;
+  organization: string;
+  location?: string;
+  description: string;
+  tasks: string[];
+  type?: 'stage' | 'emploi' | 'bénévolat';
+}
+
+export interface Project {
+  title: string;
+  organization: string;
+  location?: string;
+  description: string;
+  tasks: string[];
+  tags: string[];
+  link?: string;
+  period?: string;
+}
+
+export interface Skill {
+  title: string;
+  description?: string;
+  items: string[];
+}
+
+export interface Language {
+  name: string;
+  level: 'Débutant' | 'Intermédiaire' | 'Avancé' | 'Bilingue';
+}
